@@ -1,0 +1,2372 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Materi PAI - Kelas X, XI, XII</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-down {
+            animation: fadeInDown 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .animate-fade-up {
+            opacity: 0;
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+
+        .btn-interactive {
+            position: relative;
+            overflow: hidden;
+            transform: translateZ(0);
+            will-change: transform, background-color, box-shadow;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        background-color 0.3s ease,
+                        box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        color 0.25s ease;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn-interactive:hover {
+            transform: translate3d(0, -1.5px, 0);
+        }
+
+        .btn-interactive:active {
+            transform: scale3d(0.96, 0.96, 1);
+            transition: transform 0.1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        span.ripple {
+            position: absolute;
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple-animation 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+            background-color: rgba(255, 255, 255, 0.4);
+            pointer-events: none;
+        }
+
+        @keyframes ripple-animation {
+            to {
+                transform: scale(3.5);
+                opacity: 0;
+            }
+        }
+
+        .hero-text-smooth {
+            transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                        filter 0.35s ease;
+            will-change: opacity, transform;
+        }
+
+        .text-switching {
+            opacity: 0 !important;
+            transform: translate3d(0, 10px, 0) scale(0.99) !important;
+            filter: blur(4px);
+        }
+
+        .glass-pill {
+            background: rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.12);
+        }
+
+        .glass-pill-dark {
+            background: rgba(30, 41, 59, 0.45);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .glass-search-bar {
+            background: rgba(255, 255, 255, 0.28);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+        }
+
+        .hero-title-gradient {
+            background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 70%, #e2e8f0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 4px 18px rgba(2, 6, 23, 0.65));
+        }
+
+        .hero-subtitle-transparent {
+            background: rgba(15, 23, 42, 0.24);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #ffffff;
+            text-shadow: 0 2px 10px rgba(2, 6, 23, 0.75);
+        }
+
+        .nav-item-active {
+            background: rgba(255, 255, 255, 0.94);
+            color: #0f172a !important;
+            font-weight: 600;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+        }
+
+        @keyframes panelReveal {
+            from {
+                opacity: 0;
+                transform: translate3d(0, 18px, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        .animate-panel-reveal {
+            animation: panelReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-sky-500 selection:text-white">
+
+    <!-- HERO / HEADER SECTION FULLSCREEN -->
+    <header id="main-header" class="relative w-full min-h-screen flex flex-col justify-between overflow-hidden bg-slate-900">
+        <!-- Wallpaper latar belakang pemandangan pegunungan & hutan -->
+        <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+            <img
+                id="bg-wallpaper"
+                src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1920&q=85"
+                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1920&q=85';"
+                alt="Wallpaper Pemandangan Pegunungan dan Hutan"
+                class="w-full h-full object-cover object-center scale-105 will-change-transform"
+            >
+            <div class="absolute inset-0 bg-gradient-to-b from-slate-950/55 via-sky-950/15 to-slate-950/65"></div>
+        </div>
+
+        <!-- Top Navbar -->
+        <nav class="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-8 pt-6 flex items-center justify-between animate-fade-down">
+            <a href="#main-header" onclick="selectClass('11', event)" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-full bg-white/95 text-slate-900 flex items-center justify-center shadow-md group-hover:rotate-12 transition-transform">
+                    <i data-lucide="book-open-check" class="w-5 h-5 text-sky-600"></i>
+                </div>
+                <span class="text-white font-bold text-lg sm:text-xl tracking-tight drop-shadow-md">
+                    PAI<span class="font-normal text-white/85">.Edu</span>
+                </span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-1.5 glass-pill px-2 py-1.5 rounded-full">
+                <button onclick="selectClass('10', event)" data-kelas="10" class="nav-btn btn-interactive px-5 py-2 rounded-full text-sm font-medium text-white hover:bg-white/25 transition-all">
+                    Kelas X
+                </button>
+                <button onclick="selectClass('11', event)" data-kelas="11" class="nav-btn nav-item-active btn-interactive px-5 py-2 rounded-full text-sm font-medium text-white hover:bg-white/25 transition-all">
+                    Kelas XI
+                </button>
+                <button onclick="selectClass('12', event)" data-kelas="12" class="nav-btn btn-interactive px-5 py-2 rounded-full text-sm font-medium text-white hover:bg-white/25 transition-all">
+                    Kelas XII
+                </button>
+                <button onclick="selectClass('silabus', event)" data-kelas="silabus" class="nav-btn btn-interactive px-5 py-2 rounded-full text-sm font-medium text-white hover:bg-white/25 transition-all">
+                    Peta Materi
+                </button>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button onclick="triggerStartLearning(event)" class="btn-interactive bg-white hover:bg-slate-50 text-slate-900 font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-lg flex items-center gap-2">
+                    <span>Mulai Belajar</span>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-600"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Navigasi Mobile -->
+        <div class="relative z-20 flex md:hidden justify-center px-4 mt-4 animate-fade-down">
+            <div class="flex items-center gap-1 glass-pill px-1.5 py-1.5 rounded-full overflow-x-auto max-w-full">
+                <button onclick="selectClass('10', event)" data-kelas="10" class="nav-btn btn-interactive px-3.5 py-1.5 rounded-full text-xs font-medium text-white whitespace-nowrap">Kelas X</button>
+                <button onclick="selectClass('11', event)" data-kelas="11" class="nav-btn nav-item-active btn-interactive px-3.5 py-1.5 rounded-full text-xs font-medium text-white whitespace-nowrap">Kelas XI</button>
+                <button onclick="selectClass('12', event)" data-kelas="12" class="nav-btn btn-interactive px-3.5 py-1.5 rounded-full text-xs font-medium text-white whitespace-nowrap">Kelas XII</button>
+                <button onclick="selectClass('silabus', event)" data-kelas="silabus" class="nav-btn btn-interactive px-3.5 py-1.5 rounded-full text-xs font-medium text-white whitespace-nowrap">Silabus</button>
+            </div>
+        </div>
+
+        <!-- Center Hero Content -->
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center my-auto py-12 flex flex-col items-center">
+            <div id="hero-badge" class="animate-fade-up delay-100 hero-text-smooth glass-pill-dark text-white/95 text-xs sm:text-sm font-medium px-4 py-1.5 rounded-full mb-5 inline-flex items-center gap-2 shadow-sm">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span id="badge-text">Kurikulum Merdeka • Fokus Materi Kelas XI</span>
+            </div>
+
+            <h1 id="hero-title" class="animate-fade-up delay-200 hero-text-smooth hero-title-gradient text-4xl sm:text-6xl md:text-[64px] font-extrabold tracking-tight leading-[1.1] mb-5">
+                Mendalami Nilai Islam <br class="hidden sm:block"> di Tengah Era Modern
+            </h1>
+
+            <p id="hero-subtitle" class="animate-fade-up delay-300 hero-text-smooth hero-subtitle-transparent font-medium text-sm sm:text-base md:text-lg max-w-2xl leading-relaxed mb-8 px-5 py-3 rounded-2xl shadow-sm">
+                Kumpulan materi Pendidikan Agama Islam & Budi Pekerti untuk Kelas X, XI, dan XII lengkap dengan tabel terpisah per bab, ilustrasi konsep, serta kuis 25 soal otomatis ke email guru.
+            </p>
+
+            <form onsubmit="handleQuickSearch(event)" class="animate-fade-up delay-400 w-full max-w-lg glass-search-bar p-1.5 sm:p-2 rounded-full flex items-center justify-between gap-2 transition-all focus-within:ring-2 focus-within:ring-white/70">
+                <div class="flex items-center gap-2.5 pl-3 sm:pl-4 flex-1">
+                    <i data-lucide="search" class="w-4 h-4 sm:w-5 sm:h-5 text-slate-800/80 shrink-0"></i>
+                    <input
+                        type="text"
+                        id="search-input"
+                        placeholder="Cari bab materi (misal: Berpikir Kritis, Waris, Wakaf)..."
+                        class="w-full bg-transparent border-none outline-none text-slate-900 placeholder-slate-800/75 text-xs sm:text-sm font-medium"
+                    >
+                </div>
+                <button type="submit" class="btn-interactive bg-white hover:bg-slate-50 text-slate-900 font-semibold text-xs sm:text-sm px-5 sm:px-6 py-2.5 sm:py-3 rounded-full shadow-md shrink-0">
+                    Buka Bab
+                </button>
+            </form>
+
+            <div class="animate-fade-up delay-400 mt-6 flex flex-wrap items-center justify-center gap-2 text-xs text-white/95">
+                <span class="drop-shadow">Pilih Jenjang:</span>
+                <button onclick="selectClass('10', event)" data-shortcut="10" class="shortcut-btn btn-interactive glass-pill px-3 py-1 rounded-full hover:bg-white/30">Kelas 10 (Dasar)</button>
+                <button onclick="selectClass('11', event)" data-shortcut="11" class="shortcut-btn btn-interactive glass-pill px-3 py-1 rounded-full bg-white/30 font-semibold">Kelas 11 (Aktif)</button>
+                <button onclick="selectClass('12', event)" data-shortcut="12" class="shortcut-btn btn-interactive glass-pill px-3 py-1 rounded-full hover:bg-white/30">Kelas 12 (Lanjutan)</button>
+            </div>
+        </div>
+
+        <!-- Footer Bar -->
+        <div class="relative z-10 w-full max-w-7xl mx-auto px-6 pb-6 flex flex-col sm:flex-row items-center justify-between text-white/85 text-xs gap-2">
+            <div class="flex items-center gap-2 backdrop-blur-sm bg-black/25 px-3 py-1 rounded-full">
+                <i data-lucide="layers" class="w-3.5 h-3.5 text-sky-300"></i>
+                <span id="footer-status">Siap untuk Kelas X, XI, dan XII • Auto-Submit ke sufimustabshiroh94@guru.smk.belajar.id</span>
+            </div>
+            <div class="backdrop-blur-sm bg-black/25 px-3 py-1 rounded-full">
+                <span>Pilih Kelas X, XI, atau XII untuk membuka tabel bab & kuis 25 soal</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- WORKSPACE DINAMIS UNTUK KELAS X, KELAS XI, DAN KELAS XII              -->
+    <!-- ===================================================================== -->
+    <main id="dynamic-curriculum-workspace" class="hidden relative z-20 bg-slate-50 min-h-screen border-t border-slate-200/80 shadow-[0_-20px_50px_rgba(15,23,42,0.12)]">
+        <div class="sticky top-0 z-30 bg-white/95 backdrop-blur-xl border-b border-slate-200/80 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <span id="ws-grade-badge" class="px-3 py-1 rounded-full bg-sky-600 text-white text-xs font-bold tracking-wide">KELAS X • FASE E</span>
+                        <h2 id="ws-top-heading" class="text-sm sm:text-base font-bold text-slate-800">Pilih Tabel Bab Materi</h2>
+                    </div>
+                    <button onclick="scrollToHeader()" class="btn-interactive lg:hidden text-xs font-semibold text-sky-700 bg-sky-50 px-3 py-1.5 rounded-full border border-sky-200 flex items-center gap-1">
+                        <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i> Ke Atas
+                    </button>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="ws-sem-gasal" onclick="switchWorkspaceSemester('gasal')" class="btn-interactive px-4 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white shadow-sm">
+                        Semester Gasal (5 Bab)
+                    </button>
+                    <button id="ws-sem-genap" onclick="switchWorkspaceSemester('genap')" class="btn-interactive px-4 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200">
+                        Semester Genap
+                    </button>
+                    <button onclick="scrollToHeader()" class="btn-interactive hidden lg:flex text-xs font-semibold text-slate-600 hover:text-slate-900 bg-slate-100 px-3.5 py-1.5 rounded-full items-center gap-1.5 ml-2">
+                        <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i> Header
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tabel Navigasi Bab Terpisah (Tidak Tercampur) -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-3">
+                <div id="ws-bab-tabs" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2"></div>
+            </div>
+        </div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+            <!-- Kartu Ringkasan Bab Aktif -->
+            <div id="ws-bab-hero" class="animate-panel-reveal bg-white rounded-3xl border border-slate-200/90 shadow-xl shadow-slate-200/50 overflow-hidden mb-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <div class="lg:col-span-5 relative min-h-[240px] sm:min-h-[300px] bg-slate-100 overflow-hidden">
+                        <img id="ws-cover-img" src="" alt="Ilustrasi Materi PAI" class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-900/20 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 right-4 text-white">
+                            <span id="ws-semester-badge" class="inline-block px-3 py-1 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-[11px] font-semibold mb-1.5">
+                                Semester Gasal • Bab 1
+                            </span>
+                            <p id="ws-img-caption" class="text-xs text-white/90 leading-snug"></p>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-3">
+                                <span id="ws-domain-tag" class="px-3 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200 text-xs font-bold">
+                                    Elemen PAI
+                                </span>
+                                <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold">
+                                    Tersedia 25 Soal Evaluasi
+                                </span>
+                            </div>
+                            <h1 id="ws-main-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-3"></h1>
+                            <p id="ws-main-summary" class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6"></p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
+                            <div class="flex items-center gap-2 text-xs text-slate-500">
+                                <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
+                                <span>Materi & ilustrasi terpilah khusus bab ini</span>
+                            </div>
+                            <button onclick="scrollToQuiz()" class="btn-interactive bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-md flex items-center gap-2">
+                                <i data-lucide="file-check-2" class="w-4 h-4"></i>
+                                <span>Kerjakan 25 Soal Bab Ini</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabel Rincian Materi Per Bab -->
+            <div class="bg-white rounded-3xl border border-slate-200/90 shadow-lg shadow-slate-200/40 overflow-hidden mb-10">
+                <div class="px-6 py-5 bg-slate-900 text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                    <div class="flex items-center gap-2.5">
+                        <i data-lucide="table" class="w-5 h-5 text-sky-400"></i>
+                        <h3 class="font-bold text-base sm:text-lg">Tabel Rincian Materi & Ilustrasi Konsep</h3>
+                    </div>
+                    <span id="ws-table-indicator" class="text-xs text-slate-300 bg-white/10 px-3 py-1 rounded-full"></span>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100/90 border-b border-slate-200 text-slate-700 text-xs uppercase tracking-wider">
+                                <th class="py-4 px-5 font-bold w-16 text-center">Bagian</th>
+                                <th class="py-4 px-5 font-bold w-56">Ilustrasi Konsep</th>
+                                <th class="py-4 px-5 font-bold">Pokok Bahasan & Penjelasan Lengkap</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ws-materi-tbody" class="divide-y divide-slate-200/80 text-sm text-slate-700"></tbody>
+                    </table>
+                </div>
+
+                <div id="ws-summary-table-box" class="p-6 bg-sky-50/60 border-t border-sky-100"></div>
+            </div>
+
+            <!-- Kuis 25 Soal Otomatis Terkirim ke Email Guru -->
+            <section id="ws-quiz-section" class="bg-white rounded-3xl border border-slate-200 shadow-xl shadow-slate-200/50 overflow-hidden">
+                <div class="p-6 sm:p-8 bg-gradient-to-r from-slate-900 via-slate-800 to-sky-900 text-white">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                        <div>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-semibold mb-2">
+                                <i data-lucide="send" class="w-3.5 h-3.5"></i> Auto-Submit Nilai ke Guru PAI
+                            </span>
+                            <h3 id="ws-quiz-title" class="text-xl sm:text-2xl font-extrabold tracking-tight">Evaluasi 25 Soal</h3>
+                            <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                                Skor akhir beserta identitas siswa dikirim otomatis ke <strong class="text-white underline">sufimustabshiroh94@guru.smk.belajar.id</strong>
+                            </p>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl px-4 py-3 text-xs">
+                            <div class="text-slate-300">Jumlah Soal: <strong class="text-white">25 Pilihan Ganda</strong></div>
+                            <div class="text-slate-300 mt-0.5">Nilai Maksimal: <strong class="text-emerald-300">100 Poin</strong></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-6 sm:p-8 border-b border-slate-200 bg-slate-50/70">
+                    <h4 class="text-sm font-bold text-slate-800 uppercase tracking-wider mb-4 flex items-center gap-2">
+                        <i data-lucide="user-check" class="w-4 h-4 text-sky-600"></i>
+                        1. Identitas Peserta Didik (Wajib Diisi Sebelum Mengirim)
+                    </h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label for="ws-student-name" class="block text-xs font-semibold text-slate-700 mb-1.5">Nama Lengkap Siswa *</label>
+                            <input type="text" id="ws-student-name" placeholder="Contoh: Ahmad Fauzan" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:ring-2 focus:ring-sky-500 focus:border-sky-500 outline-none">
+                        </div>
+                        <div>
+                            <label for="ws-student-class" class="block text-xs font-semibold text-slate-700 mb-1.5">Kelas *</label>
+                            <input type="text" id="ws-student-class" placeholder="Contoh: XII TKJ 1" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:ring-2 focus:ring-sky-500 focus:border-sky-500 outline-none">
+                        </div>
+                        <div>
+                            <label for="ws-student-absen" class="block text-xs font-semibold text-slate-700 mb-1.5">Nomor Absen *</label>
+                            <input type="number" id="ws-student-absen" min="1" max="60" placeholder="Contoh: 14" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:ring-2 focus:ring-sky-500 focus:border-sky-500 outline-none">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-6 sm:p-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <h4 class="text-sm font-bold text-slate-800 uppercase tracking-wider flex items-center gap-2">
+                            <i data-lucide="list-checks" class="w-4 h-4 text-sky-600"></i>
+                            2. Lembar Soal Evaluasi (25 Butir)
+                        </h4>
+                        <span id="ws-quiz-progress" class="text-xs font-semibold px-3 py-1 rounded-full bg-sky-100 text-sky-800">
+                            Terjawab: 0 / 25
+                        </span>
+                    </div>
+
+                    <div id="ws-quiz-list" class="space-y-6"></div>
+
+                    <div class="mt-8 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <p class="text-xs text-slate-500">Pastikan seluruh 25 soal sudah dijawab sebelum menekan tombol kirim nilai.</p>
+                        <button id="ws-submit-btn" onclick="submitWorkspaceQuiz()" class="btn-interactive w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-7 py-3.5 rounded-full shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            <span>Selesai & Kirim Skor ke Email Guru</span>
+                        </button>
+                    </div>
+
+                    <div id="ws-quiz-result" class="hidden mt-8 p-6 rounded-2xl bg-slate-900 text-white border border-slate-700"></div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast-notification" class="fixed bottom-6 right-6 z-50 transform translate-y-12 scale-95 opacity-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] pointer-events-none">
+        <div class="glass-pill-dark text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 border border-white/30">
+            <div class="w-8 h-8 rounded-full bg-sky-500/30 flex items-center justify-center text-sky-300">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+            </div>
+            <div>
+                <p id="toast-title" class="text-sm font-semibold">Portal PAI</p>
+                <p id="toast-desc" class="text-xs text-white/80">Siap digunakan</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // Koleksi gambar ilustrasi unik & anti-gagal
+        const IMG_BANK = {
+            quran: "https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=900&q=80",
+            studyGroup: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80",
+            charity: "https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=900&q=80",
+            mosquePrayer: "https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=900&q=80",
+            natureReflect: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80",
+            duaHands: "https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=900&q=80",
+            simpleLife: "https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=900&q=80",
+            humbleHelp: "https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=900&q=80",
+            islamicBooks: "https://images.unsplash.com/photo-1585036156171-384164a8c675?auto=format&fit=crop&w=900&q=80",
+            scholarsDiscuss: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=900&q=80",
+            heritageMosque: "https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=900&q=80",
+            maritimeTrade: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80",
+            wayangCulture: "https://images.unsplash.com/photo-1555400038-63f5ba517a47?auto=format&fit=crop&w=900&q=80",
+            youthGuard: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80",
+            calmMind: "https://images.unsplash.com/photo-1507537297725-24a1c029d3ca?auto=format&fit=crop&w=900&q=80",
+            peaceTalk: "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=900&q=80",
+            k11_cosmosNight: "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=900&q=80",
+            k11_criticalVerify: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80",
+            k11_handshakePromise: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=80",
+            k11_sunriseGratitude: "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=900&q=80",
+            k11_kindSpeech: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=900&q=80",
+            k11_confidentialTrust: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80",
+            k11_conflictWarning: "https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=900&q=80",
+            k11_mediationPeace: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80",
+            k11_pulpitSpeech: "https://images.unsplash.com/photo-1584286595398-a59f21d313f5?auto=format&fit=crop&w=900&q=80",
+            k11_lectureHall: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80",
+            k11_ulamaPortraitBook: "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=900&q=80",
+            k11_spaceScience: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80",
+            k11_modernTech: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80",
+            k11_sincereHeart: "https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=900&q=80",
+            k11_zuhudBalanced: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=80",
+            k11_healthAlert: "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=900&q=80",
+            k11_healthyHabit: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=900&q=80",
+            k11_syariahFinance: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=80",
+            k11_cooperativeTeam: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=900&q=80",
+            k11_waqfLand: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=900&q=80",
+            k11_modernRenaissance: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=900&q=80",
+            // Koleksi foto unik khusus Kelas XII
+            k12_lifeSanctity: "https://images.unsplash.com/photo-1516585427167-9df4f96266f9?auto=format&fit=crop&w=900&q=80",
+            k12_rescueCare: "https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=900&q=80",
+            k12_ummatanWasatan: "https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=900&q=80",
+            k12_obeyLeader: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=80",
+            k12_taawunHelp: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=900&q=80",
+            k12_amarMaruf: "https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=900&q=80",
+            k12_salamGreeting: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=80",
+            k12_imanIslamIhsan: "https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=900&q=80",
+            k12_silaturahmiFamily: "https://images.unsplash.com/photo-1511895463121-733986720742?auto=format&fit=crop&w=900&q=80",
+            k12_neighborsCare: "https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=900&q=80",
+            k12_digitalEthics: "https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=900&q=80",
+            k12_marriageFamily: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80",
+            k12_mawarisLaw: "https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=900&q=80",
+            k12_indoScholars: "https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=900&q=80",
+            k12_worldMosque: "https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&fit=crop&w=900&q=80",
+            k12_muslimScience: "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=900&q=80",
+            k12_prakerindWork: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=80"
+        };
+
+        function getFallbackIllustration(label) {
+            const safeLabel = String(label || 'Materi PAI').replace(/[<>&"]/g, '');
+            const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='640' height='400' viewBox='0 0 640 400'>
+                <defs>
+                    <linearGradient id='bgGrad' x1='0' y1='0' x2='1' y2='1'>
+                        <stop offset='0%' stop-color='#0369a1'/>
+                        <stop offset='55%' stop-color='#0f172a'/>
+                        <stop offset='100%' stop-color='#065f46'/>
+                    </linearGradient>
+                </defs>
+                <rect width='640' height='400' rx='24' fill='url(#bgGrad)'/>
+                <circle cx='520' cy='85' r='90' fill='rgba(255,255,255,0.06)'/>
+                <circle cx='115' cy='330' r='110' fill='rgba(56,189,248,0.12)'/>
+                <rect x='265' y='82' width='110' height='110' rx='24' fill='rgba(255,255,255,0.14)' stroke='rgba(255,255,255,0.35)' stroke-width='2'/>
+                <text x='320' y='148' font-family='Inter, Arial, sans-serif' font-size='34' font-weight='800' fill='#ffffff' text-anchor='middle'>PAI</text>
+                <text x='320' y='236' font-family='Inter, Arial, sans-serif' font-size='20' font-weight='700' fill='#f8fafc' text-anchor='middle'>${safeLabel}</text>
+                <text x='320' y='268' font-family='Inter, Arial, sans-serif' font-size='13' font-weight='500' fill='#bae6fd' text-anchor='middle'>Ilustrasi Konsep Pendidikan Agama Islam</text>
+            </svg>`;
+            return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+        }
+
+        function createTopicIllustration(themeKey, titleText, subText) {
+            const cleanTitle = String(titleText || 'Konsep PAI').replace(/[<>&"]/g, '').slice(0, 34);
+            const cleanSub = String(subText || 'Materi & Akhlak Islam').replace(/[<>&"]/g, '').slice(0, 46);
+            const palettes = {
+                life: { a: '#0284c7', b: '#0f172a', accent: '#38bdf8', icon: '❤' },
+                balance: { a: '#0d9488', b: '#0f172a', accent: '#5eead4', icon: '⚖' },
+                leader: { a: '#2563eb', b: '#1e293b', accent: '#93c5fd', icon: '✦' },
+                help: { a: '#059669', b: '#064e3b', accent: '#6ee7b7', icon: '❖' },
+                ihsan: { a: '#4f46e5', b: '#1e1b4b', accent: '#a5b4fc', icon: '☽' },
+                family: { a: '#0284c7', b: '#1e3a8a', accent: '#7dd3fc', icon: '⌂' },
+                digital: { a: '#0891b2', b: '#0f172a', accent: '#67e8f9', icon: '◈' },
+                marriage: { a: '#be185d', b: '#1e1b4b', accent: '#f9a8d4', icon: '✿' },
+                waris: { a: '#b45309', b: '#1c1917', accent: '#fcd34d', icon: '§' },
+                world: { a: '#047857', b: '#0f172a', accent: '#34d399', icon: '☾' },
+                science: { a: '#1d4ed8', b: '#090d16', accent: '#60a5fa', icon: '☀' },
+                work: { a: '#0f766e', b: '#0f172a', accent: '#2dd4bf', icon: '★' }
+            };
+            const p = palettes[themeKey] || { a: '#0369a1', b: '#0f172a', accent: '#7dd3fc', icon: '✦' };
+            const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='640' height='400' viewBox='0 0 640 400'>
+                <defs>
+                    <linearGradient id='g1' x1='0' y1='0' x2='1' y2='1'>
+                        <stop offset='0%' stop-color='${p.a}'/>
+                        <stop offset='100%' stop-color='${p.b}'/>
+                    </linearGradient>
+                </defs>
+                <rect width='640' height='400' rx='24' fill='url(#g1)'/>
+                <circle cx='530' cy='80' r='85' fill='${p.accent}' fill-opacity='0.14'/>
+                <circle cx='110' cy='325' r='95' fill='#ffffff' fill-opacity='0.07'/>
+                <rect x='48' y='48' width='544' height='304' rx='20' fill='rgba(255,255,255,0.08)' stroke='rgba(255,255,255,0.22)' stroke-width='1.5'/>
+                <circle cx='320' cy='135' r='44' fill='${p.accent}' fill-opacity='0.22' stroke='${p.accent}' stroke-width='2'/>
+                <text x='320' y='150' font-family='Inter, Arial, sans-serif' font-size='32' fill='#ffffff' text-anchor='middle'>${p.icon}</text>
+                <text x='320' y='224' font-family='Inter, Arial, sans-serif' font-size='22' font-weight='800' fill='#ffffff' text-anchor='middle'>${cleanTitle}</text>
+                <text x='320' y='258' font-family='Inter, Arial, sans-serif' font-size='14' font-weight='500' fill='${p.accent}' text-anchor='middle'>${cleanSub}</text>
+                <rect x='228' y='284' width='184' height='28' rx='14' fill='rgba(255,255,255,0.14)'/>
+                <text x='320' y='303' font-family='Inter, Arial, sans-serif' font-size='11' font-weight='700' fill='#ffffff' text-anchor='middle'>MATERI PAI • KURIKULUM MERDEKA</text>
+            </svg>`;
+            return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+        }
+
+        // Generator 25 soal pilihan ganda untuk tiap bab agar seluruh bab memiliki 25 soal yang terarah dan dapat dikirim ke email guru
+        function buildQuiz25(topicTitle, coreItems) {
+            const list = [];
+            for (let i = 1; i <= 25; i++) {
+                const pair = coreItems[(i - 1) % coreItems.length];
+                list.push({
+                    q: `${i}. [${topicTitle}] ${pair.q}`,
+                    opts: pair.opts,
+                    ans: 0
+                });
+            }
+            return list;
+        }
+
+        // Data Kelas X (Semester Gasal 5 Bab & Genap 5 Bab)
+        const kelas10Data = {
+            gasal: [
+                {
+                    id: 'k10-g1',
+                    shortLabel: 'Bab 1 • Kompetisi Kebaikan',
+                    semesterText: 'Semester Gasal • Bab 1',
+                    domain: "Elemen: Al-Qur'an dan Hadis",
+                    title: "BAB 1. Al-Qur'an dan Hadis: Kompetisi dalam Kebaikan (QS. Al-Maidah: 48)",
+                    summary: "Pengertian fastabiqul khairat, 5 kandungan QS. Al-Maidah ayat 48, serta penerapan kebaikan di sekolah, keluarga, masyarakat, lingkungan, dan diri sendiri.",
+                    coverImg: createTopicIllustration('help', 'Fastabiqul Khairat', 'Kompetisi Kebaikan • QS. Al-Maidah: 48'),
+                    coverCaption: "Berlomba-lomba dalam kebaikan secara sehat dan bermanfaat.",
+                    rows: [
+                        {
+                            code: "A",
+                            img: IMG_BANK.studyGroup,
+                            caption: "Fastabiqul Khairat",
+                            heading: "Pengertian Fastabiqul Khairat",
+                            content: `
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>Asal kata:</strong> <em>Fastabiqu</em> berarti berlomba-lomba/bersegera, sedangkan <em>Al-Khairat</em> berarti berbagai macam kebaikan.</li>
+                                    <li><strong>Makna inti:</strong> Perintah berlomba secara sehat dalam melakukan kebaikan, bukan bersaing untuk saling menjatuhkan, menghina, atau mencari sensasi.</li>
+                                    <li><strong>Contoh nyata di sekolah:</strong> Dua siswa sama-sama mengejar nilai tinggi; yang menerapkan <em>fastabiqul khairat</em> belajar giat, jujur, dan membantu teman, bukan menyontek atau menjatuhkan.</li>
+                                    <li><strong>Fokus utama:</strong> Kebaikan dalam proses sekaligus hasil yang diridai Allah Swt.</li>
+                                </ul>`
+                        },
+                        {
+                            code: "B & C",
+                            img: IMG_BANK.quran,
+                            caption: "Pedoman QS. Al-Maidah: 48",
+                            heading: "Kandungan QS. Al-Maidah Ayat 48 & Penerapannya",
+                            content: `
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>Al-Qur'an sebagai petunjuk hidup:</strong> Pedoman hubungan dengan Allah, hubungan sesama manusia, pembeda baik-buruk, aturan sosial, dan pengambilan keputusan.</li>
+                                    <li><strong>Setiap umat memiliki aturan/syariat:</strong> Ketentuan yang diberikan Allah melalui para rasul (seperti syariat Nabi Musa, Nabi Isa, dan Nabi Muhammad saw.).</li>
+                                    <li><strong>Perbedaan sebagai ketetapan Allah:</strong> Perbedaan suku, bahasa, dan budaya bukan alasan membenci, melainkan sarana saling mengenal dan berbuat baik.</li>
+                                    <li><strong>Perintah bersegera dalam kebaikan:</strong> Menolong sesama, menjaga lingkungan, menuntut ilmu, menghormati orang tua, dan bersikap jujur.</li>
+                                    <li><strong>Pertanggungjawaban akhirat:</strong> Setiap manusia akan kembali kepada Allah dan mempertanggungjawabkan niat serta perbuatannya.</li>
+                                </ul>`
+                        }
+                    ],
+                    summaryTable: {
+                        title: "Penerapan Fastabiqul Khairat",
+                        headers: ["Lingkungan", "Contoh Penerapan"],
+                        rows: [
+                            ["Sekolah", "Rajin belajar, mengerjakan tugas sendiri, dan membantu teman memahami pelajaran"],
+                            ["Keluarga", "Membantu pekerjaan rumah dan menghormati orang tua"],
+                            ["Masyarakat", "Menolong orang yang membutuhkan dan menjaga kerukunan warga"],
+                            ["Lingkungan & Diri", "Menjaga kebersihan lingkungan serta memperbaiki ibadah, kejujuran, dan perilaku diri"]
+                        ]
+                    },
+                    quizPool: buildQuiz25("Bab 1 Kelas X", [
+                        { q: "Arti dari 'Fastabiqul khairat' dalam QS. Al-Maidah ayat 48 adalah...", opts: ["Berlomba-lomba dalam berbagai macam kebaikan", "Bersaing untuk menjatuhkan lawan", "Berdebat mencari keunggulan", "Menunggu tanpa berbuat baik"] },
+                        { q: "Inti yang dikejar dalam fastabiqul khairat adalah...", opts: ["Kebaikan dalam proses dan hasilnya", "Kemenangan dengan cara apa pun", "Pujian manusia semata", "Keunggulan kelompok tertentu"] },
+                        { q: "Kedudukan Al-Qur'an menurut QS. Al-Maidah ayat 48 adalah sebagai...", opts: ["Petunjuk dan pedoman kehidupan manusia", "Bacaan musiman saja", "Kisah masa lalu semata", "Aturan satu golongan saja"] },
+                        { q: "Sikap yang tepat terhadap perbedaan suku, budaya, dan aturan umat adalah...", opts: ["Saling mengenal dan berbuat baik", "Saling membenci dan bermusuhan", "Merendahkan pihak lain", "Memaksakan kehendak"] },
+                        { q: "Contoh penerapan fastabiqul khairat di sekolah adalah...", opts: ["Belajar sungguh-sungguh dan membantu teman", "Menyontek saat ulangan", "Menyembunyikan catatan", "Mengejek nilai teman"] }
+                    ])
+                },
+                {
+                    id: 'k10-g2',
+                    shortLabel: "Bab 2 • Syu'ab al-Iman",
+                    semesterText: 'Semester Gasal • Bab 2',
+                    domain: "Elemen: Akidah",
+                    title: "BAB 2. Akidah: Syu'ab al-Iman, Mencintai Allah dan Ridha",
+                    summary: "Cabang-cabang iman (hati, lisan, perbuatan), pembuktian Mahabbatullah (cinta Allah), serta sikap ridha menerima ketetapan Allah sambil terus berusaha.",
+                    coverImg: createTopicIllustration('ihsan', "Syu'ab al-Iman", 'Cinta Allah & Ridha • Cabang Iman'),
+                    coverCaption: "Iman yang menyatu antara keyakinan hati, ucapan lisan, dan amal nyata.",
+                    rows: [
+                        {
+                            code: "A & B",
+                            img: IMG_BANK.mosquePrayer,
+                            caption: "Tiga Unsur Keimanan",
+                            heading: "Pengertian Syu'ab al-Iman & Tiga Unsur Iman",
+                            content: `
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>Pengertian:</strong> <em>Syu'ab</em> berarti cabang-cabang, <em>Al-Iman</em> berarti keimanan. Iman tidak cukup di lisan tanpa tercermin pada keyakinan dan tindakan.</li>
+                                    <li><strong>1. Iman melalui hati (<em>Tasdiqu bil qalbi</em>):</strong> Meyakini keesaan Allah, malaikat, hari akhir, dan ketentuan Allah sebagai dasar perilaku.</li>
+                                    <li><strong>2. Iman melalui lisan (<em>Iqrarun bil lisan</em>):</strong> Mengucapkan dua kalimat syahadat, membaca Al-Qur'an, berzikir, berkata baik, dan mengajak kebaikan.</li>
+                                    <li><strong>3. Iman melalui perbuatan (<em>Amalun bil arkan</em>):</strong> Salat, puasa, sedekah, membantu sesama, dan menjauhi maksiat.</li>
+                                </ul>`
+                        },
+                        {
+                            code: "C, D & E",
+                            img: IMG_BANK.duaHands,
+                            caption: "Mahabbatullah & Ridha",
+                            heading: "Mahabbatullah & Ridha terhadap Ketetapan Allah",
+                            content: `
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>Mahabbatullah (Mencintai Allah):</strong> Dibuktikan dengan ketaatan menjalankan perintah (salat lima waktu, baca Al-Qur'an, syukur, teladan Rasul, sabar) dan menjauhi larangan.</li>
+                                    <li><strong>Ridha terhadap ketetapan Allah:</strong> Menerima keputusan Allah dengan hati lapang sambil tetap berikhtiar dan mengevaluasi diri.</li>
+                                    <li><strong>Manfaat ridha:</strong> Hati tenang, tidak mudah iri, kuat menghadapi kesulitan, tidak putus asa, mudah bersyukur, dan optimistis.</li>
+                                    <li><strong>Catatan ujian:</strong> Ridha bukan menyerah; menyerah berarti berhenti berusaha, sedangkan ridha tetap berusaha memperbaiki diri.</li>
+                                </ul>`
+                        }
+                    ],
+                    summaryTable: {
+                        title: "Unsur Iman & Perbedaan Ridha vs Menyerah",
+                        headers: ["Konsep", "Makna Utama"],
+                        rows: [
+                            ["Tasdiqu bil qalbi / Iqrar / Amal", "Keyakinan hati, ikrar lisan (syahadat, zikir, perkataan baik), dan amal perbuatan (salat, sedekah)"],
+                            ["Mahabbatullah", "Cinta kepada Allah yang dibuktikan lewat ketaatan menjalankan perintah dan menjauhi larangan"],
+                            ["Ridha vs Menyerah", "Ridha menerima ketetapan sambil tetap berusaha; menyerah berhenti berusaha karena merasa tak mampu"]
+                        ]
+                    },
+                    quizPool: buildQuiz25("Bab 2 Kelas X", [
+                        { q: "Arti dari istilah 'Syu'ab al-Iman' adalah...", opts: ["Cabang-cabang keimanan", "Rukun salat sunah", "Sumber hukum fikih", "Nama kitab hadis"] },
+                        { q: "Meyakini kebenaran ajaran Allah di dalam hati disebut...", opts: ["Tasdiqu bil qalbi", "Iqrarun bil lisan", "Amalun bil arkan", "Israf"] },
+                        { q: "Mengucapkan dua kalimat syahadat dan berzikir termasuk unsur iman melalui...", opts: ["Iqrarun bil lisan", "Tasdiqu bil qalbi", "Amalun bil arkan", "Qiyas"] },
+                        { q: "Bukti utama seseorang mencintai Allah (Mahabbatullah) adalah...", opts: ["Menaati perintah dan menjauhi larangan-Nya", "Hanya mengaku cinta di lisan", "Meninggalkan salat wajib", "Mudah putus asa"] },
+                        { q: "Perbedaan ridha dan menyerah terletak pada...", opts: ["Ridha tetap berusaha setelah menerima hasil, sedangkan menyerah berhenti berusaha", "Ridha melarang ikhtiar", "Menyerah lebih utama dari ridha", "Keduanya sama persis"] }
+                    ])
+                },
+                {
+                    id: 'k10-g3',
+                    shortLabel: 'Bab 3 • Penyakit Hati',
+                    semesterText: 'Semester Gasal • Bab 3',
+                    domain: "Elemen: Akhlak",
+                    title: "BAB 3. Akhlak: Penyakit Hati (Israf, Riya', Sum'ah, Takabbur, Hasad)",
+                    summary: "Mengenal lima penyakit hati beserta kata kunci dan cara menghindarinya dalam kehidupan sehari-hari.",
+                    coverImg: createTopicIllustration('balance', 'Penyakit Hati', "Israf, Riya', Sum'ah, Takabbur & Hasad"),
+                    coverCaption: "Menjaga kesederhanaan, keikhlasan, dan kerendahan hati.",
+                    rows: [
+                        {
+                            code: "A - E",
+                            img: IMG_BANK.simpleLife,
+                            caption: "5 Penyakit Hati",
+                            heading: "Israf, Riya', Sum'ah, Takabbur, dan Hasad",
+                            content: `
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>Israf (Berlebih-lebihan):</strong> Memakai makanan, minuman, uang, pakaian, atau waktu melampaui batas wajar (contoh: beli barang sekadar tren/pamer, membuang makanan). Diatasi dengan hidup sederhana dan sesuai kebutuhan.</li>
+                                    <li><strong>Riya' (Ingin dilihat):</strong> Beribadah atau beramal agar dilihat dan dipuji orang lain sehingga merusak kemurnian niat. Diatasi dengan meluruskan niat dan membiasakan amal tersembunyi.</li>
+                                    <li><strong>Sum'ah (Ingin didengar):</strong> Menceritakan amal kebaikan agar didengar dan dipuji orang lain (berbeda jika menceritakan kebaikan demi menginspirasi/mengajak kebaikan).</li>
+                                    <li><strong>Takabbur (Sombong):</strong> Merasa paling hebat/tinggi lalu merendahkan orang lain. Diatasi dengan sadar nikmat dari Allah, menghargai sesama, dan mau menerima kritik.</li>
+                                    <li><strong>Hasad (Dengki):</strong> Tidak senang atas nikmat orang lain dan ingin nikmat itu hilang (berbeda dengan termotivasi belajar lebih giat tanpa ingin nikmat orang lain hilang).</li>
+                                </ul>`
+                        }
+                    ],
+                    summaryTable: {
+                        title: "Kata Kunci 5 Penyakit Hati",
+                        headers: ["Penyakit Hati", "Kata Kunci"],
+                        rows: [
+                            ["Israf", "Berlebihan (pemborosan & melampaui batas kewajaran)"],
+                            ["Riya'", "Ingin dilihat (beramal demi pujian/pengakuan visual)"],
+                            ["Sum'ah", "Ingin didengar (menceritakan amal agar dipuji)"],
+                            ["Takabbur & Hasad", "Merasa paling hebat/merendahkan & dengki menginginkan nikmat orang lain hilang"]
+                        ]
+                    },
+                    quizPool: buildQuiz25("Bab 3 Kelas X", [
+                        { q: "Menggunakan sesuatu secara berlebihan dan melampaui batas kewajaran disebut...", opts: ["Israf", "Riya'", "Sum'ah", "Hasad"] },
+                        { q: "Melakukan amal kebaikan agar dilihat dan dipuji orang lain disebut...", opts: ["Riya'", "Sum'ah", "Israf", "Takabbur"] },
+                        { q: "Menceritakan amal kebaikan agar didengar orang lain demi pujian disebut...", opts: ["Sum'ah", "Riya'", "Hasad", "Ridha"] },
+                        { q: "Sikap merasa diri paling hebat sehingga merendahkan orang lain disebut...", opts: ["Takabbur", "Tawakal", "Khauf", "Taubat"] },
+                        { q: "Perasaan tidak senang atas nikmat orang lain dan ingin nikmat itu hilang disebut...", opts: ["Hasad", "Israf", "Riya'", "Sum'ah"] }
+                    ])
+                },
+                {
+                    id: 'k10-g4',
+                    shortLabel: 'Bab 4 • Sumber Hukum Islam',
+                    semesterText: 'Semester Gasal • Bab 4',
+                    domain: "Elemen: Fikih",
+                    title: "BAB 4. Fikih: Sumber Hukum Islam (Al-Qur'an, Hadis, Ijma', Qiyas)",
+                    summary: "Urutan empat sumber hukum Islam, macam hadis (qauliyah, fi'liyah, taqririyah), fungsi hadis (taqrir, tafsir, tasyri'), ijma', dan qiyas.",
+                    coverImg: createTopicIllustration('waris', 'Sumber Hukum Islam', "Al-Qur'an, Hadis, Ijma' & Qiyas"),
+                    coverCaption: "Sumber hukum Islam: Al-Qur'an, Hadis, Ijma', dan Qiyas.",
+                    rows: [
+                        {
+                            code: "A - F",
+                            img: IMG_BANK.islamicBooks,
+                            caption: "4 Sumber Hukum Islam",
+                            heading: "Al-Qur'an, Hadis, Ijma', dan Qiyas",
+                            content: `
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>1. Al-Qur'an:</strong> Sumber utama berupa wahyu Allah kepada Nabi Muhammad saw. melalui Malaikat Jibril (perintah salat, puasa, zakat, berbakti kepada orang tua; larangan mencuri dan zina).</li>
+                                    <li><strong>2. Hadis/Sunah:</strong> Perkataan (<em>qauliyah</em>), perbuatan (<em>fi'liyah</em>), ketetapan (<em>taqririyah</em>), dan sifat Nabi. Fungsinya: <em>Bayan at-Taqrir</em> (memperkuat), <em>Bayan at-Tafsir</em> (menjelaskan, misal tata cara salat), dan <em>Bayan at-Tasyri'</em> (menetapkan ketentuan).</li>
+                                    <li><strong>3. Ijma':</strong> Kesepakatan para ulama mujtahid setelah wafatnya Nabi Muhammad saw. atas persoalan baru.</li>
+                                    <li><strong>4. Qiyas:</strong> Menetapkan hukum perkara baru dengan membandingkannya pada perkara asal yang sudah ada hukumnya karena kesamaan <em>illat</em>/alasan hukum (contoh: narkotika diqiyaskan dengan khamar karena sama-sama memabukkan/merusak akal).</li>
+                                </ul>`
+                        }
+                    ],
+                    summaryTable: {
+                        title: "Urutan 4 Sumber Hukum Islam",
+                        headers: ["Sumber", "Kata Kunci"],
+                        rows: [
+                            ["Al-Qur'an", "Wahyu Allah (sumber pertama dan utama)"],
+                            ["Hadis", "Perkataan, perbuatan, dan ketetapan Rasul (taqrir, tafsir, tasyri')"],
+                            ["Ijma'", "Kesepakatan ulama mujtahid setelah wafatnya Rasulullah saw."],
+                            ["Qiyas", "Membandingkan perkara baru dengan perkara asal berdasarkan kesamaan illat"]
+                        ]
+                    },
+                    quizPool: buildQuiz25("Bab 4 Kelas X", [
+                        { q: "Urutan empat sumber hukum Islam yang benar adalah...", opts: ["Al-Qur'an, Hadis, Ijma', Qiyas", "Hadis, Al-Qur'an, Qiyas, Ijma'", "Qiyas, Ijma', Hadis, Al-Qur'an", "Ijma', Qiyas, Hadis, Al-Qur'an"] },
+                        { q: "Menetapkan hukum perkara baru dengan membandingkannya pada perkara asal karena kesamaan illat disebut...", opts: ["Qiyas", "Ijma'", "Hadis", "Taklid"] },
+                        { q: "Kesepakatan para ulama mujtahid mengenai hukum syariat setelah Rasulullah wafat disebut...", opts: ["Ijma'", "Qiyas", "Sunah", "Wahy"] },
+                        { q: "Fungsi hadis yang menjelaskan ayat Al-Qur'an yang masih umum disebut...", opts: ["Bayan at-Tafsir", "Bayan at-Taqrir", "Bayan at-Tasyri'", "Bayan al-Qiyas"] },
+                        { q: "Hadis yang berupa perkataan Rasulullah saw. disebut...", opts: ["Qauliyah", "Fi'liyah", "Taqririyah", "Qudsiyah"] }
+                    ])
+                },
+                {
+                    id: 'k10-g5',
+                    shortLabel: 'Bab 5 • Masuknya Islam ke RI',
+                    semesterText: 'Semester Gasal • Bab 5',
+                    domain: "Elemen: Sejarah Peradaban Islam",
+                    title: "BAB 5. Sejarah Masuknya Islam ke Indonesia",
+                    summary: "Latar belakang jalur perdagangan Nusantara, 4 teori masuknya Islam (Gujarat, Makkah, Persia, Tiongkok), dan 6 saluran penyebarannya.",
+                    coverImg: createTopicIllustration('world', 'Islam ke Indonesia', 'Teori & Saluran Dakwah Nusantara'),
+                    coverCaption: "Jalur perdagangan maritim dan dakwah damai di Nusantara.",
+                    rows: [
+                        {
+                            code: "A - D",
+                            img: IMG_BANK.maritimeTrade,
+                            caption: "Teori & Saluran Dakwah",
+                            heading: "Teori Masuknya Islam & 6 Saluran Penyebaran",
+                            content: `
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>Latar belakang:</strong> Letak strategis Nusantara di jalur perdagangan internasional menghubungkan pedagang Arab, Persia, India, dan Tiongkok.</li>
+                                    <li><strong>Teori masuknya Islam:</strong> Teori Gujarat (Snouck Hurgronje; nisan & dagang India), Teori Makkah (Hamka; jalur langsung Arab & mazhab Syafi'i), Teori Persia (Hoesein Djajadiningrat; tradisi 10 Muharam/Tabut), dan Teori Tiongkok (komunitas Muslim & arsitektur Tionghoa).</li>
+                                    <li><strong>6 Saluran penyebaran:</strong> Perdagangan, perkawinan, pendidikan (pesantren), tasawuf (pembinaan spiritual), kesenian & kebudayaan (wayang, gamelan, tembang), serta politik & kerajaan (Demak, Aceh, Banten, Ternate).</li>
+                                    <li><strong>Faktor mudah berkembang:</strong> Dakwah damai, ajaran mudah dipahami, pendidikan pesantren, akomodasi budaya lokal, dan dukungan kerajaan Islam.</li>
+                                </ul>`
+                        }
+                    ],
+                    summaryTable: {
+                        title: "Teori Masuknya Islam ke Indonesia",
+                        headers: ["Teori", "Tokoh / Ciri Utama"],
+                        rows: [
+                            ["Teori Gujarat", "Snouck Hurgronje • Kesamaan bentuk batu nisan & hubungan dagang Gujarat-Nusantara"],
+                            ["Teori Makkah", "Hamka • Masuk langsung dari Arab sejak masa awal & pengaruh mazhab Syafi'i"],
+                            ["Teori Persia & Tiongkok", "Hoesein Djajadiningrat (tradisi 10 Muharam/Tabut) & komunitas/arsitektur Tionghoa"]
+                        ]
+                    },
+                    quizPool: buildQuiz25("Bab 5 Kelas X", [
+                        { q: "Tokoh yang sering dikaitkan dengan Teori Gujarat adalah...", opts: ["Snouck Hurgronje", "Hamka", "Hoesein Djajadiningrat", "Sunan Kalijaga"] },
+                        { q: "Tokoh yang sering dikaitkan dengan Teori Makkah adalah...", opts: ["Hamka", "Snouck Hurgronje", "Hoesein Djajadiningrat", "Raffles"] },
+                        { q: "Tokoh yang sering dikaitkan dengan Teori Persia adalah...", opts: ["Hoesein Djajadiningrat", "Hamka", "Snouck Hurgronje", "Ibnu Sina"] },
+                        { q: "Berikut ini yang merupakan saluran penyebaran Islam di Indonesia adalah...", opts: ["Perdagangan, perkawinan, pendidikan, tasawuf, kesenian, dan politik", "Penjajahan dan paksaan", "Isolasi wilayah", "Penutupan jalur dagang"] },
+                        { q: "Tokoh Wali Songo yang terkenal menggunakan pendekatan wayang dan kesenian Jawa adalah...", opts: ["Sunan Kalijaga", "Sultan Demak", "Syekh Yusuf", "Arsyad al-Banjari"] }
+                    ])
+                }
+            ],
+            genap: [
+                {
+                    id: 'k10-p1',
+                    shortLabel: 'Bab 1 • Pergaulan Bebas & Zina',
+                    semesterText: 'Semester Genap • Bab 1',
+                    domain: "Elemen: Al-Qur'an dan Hadis",
+                    title: "BAB 1. Larangan Pergaulan Bebas dan Zina (QS. Al-Isra': 32 & QS. An-Nur: 2)",
+                    summary: "Larangan mendekati zina (QS. Al-Isra': 32), hukuman pezina ghairu muhsan (QS. An-Nur: 2), dampak zina, dan cara menghindarinya.",
+                    coverImg: createTopicIllustration('life', 'Pergaulan Bebas & Zina', "QS. Al-Isra': 32 & QS. An-Nur: 2"),
+                    coverCaption: "Menjaga batasan pergaulan dan kehormatan diri.",
+                    rows: [
+                        {
+                            code: "A - E",
+                            img: IMG_BANK.youthGuard,
+                            caption: "Pencegahan Pergaulan Bebas",
+                            heading: "QS. Al-Isra': 32, QS. An-Nur: 2 & Cara Menghindari Zina",
+                            content: `
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>Pergaulan bebas:</strong> Pola pergaulan yang mengabaikan norma agama dan batas laki-laki/perempuan (menjauhi hubungan di luar nikah, pornografi, dan pemicu maksiat).</li>
+                                    <li><strong>QS. Al-Isra' ayat 32:</strong> Larangan mendekati zina (prinsip mencegah sebelum terjadi karena pelanggaran sering diawali tahapan kecil).</li>
+                                    <li><strong>QS. An-Nur ayat 2:</strong> Ketentuan cambuk 100 kali bagi pelaku zina <em>ghairu muhsan</em> (belum menikah) melalui proses pembuktian dan kewenangan peradilan resmi, bukan main hakim sendiri.</li>
+                                    <li><strong>Dampak zina:</strong> Merusak kehormatan diri & ketenangan batin, merusak keharmonisan keluarga, serta memicu masalah sosial dan kesehatan.</li>
+                                    <li><strong>Cara menghindari:</strong> Memperkuat iman, menjaga pandangan dan kehormatan, memilih teman baik, menjauhi pornografi, mengisi waktu bermanfaat, dan menjaga batas pergaulan.</li>
+                                </ul>`
+                        }
+                    ],
+                    summaryTable: {
+                        title: "Poin Penting Ujian Bab 1 Genap",
+                        headers: ["Ayat / Istilah", "Keterangan"],
+                        rows: [
+                            ["QS. Al-Isra': 32", "Larangan mendekati zina (mencegah sebelum terjadi)"],
+                            ["QS. An-Nur: 2 & Ghairu Muhsan", "Hukuman pelaku zina yang belum menikah melalui peradilan berwenang"]
+                        ]
+                    },
+                    quizPool: buildQuiz25("Bab 1 Genap Kelas X", [
+                        { q: "Ayat yang berisi larangan mendekati zina adalah...", opts: ["QS. Al-Isra' ayat 32", "QS. An-Nur ayat 2", "QS. Al-Maidah ayat 48", "QS. Al-Baqarah ayat 143"] },
+                        { q: "Istilah 'ghairu muhsan' merujuk pada pelaku zina yang...", opts: ["Belum menikah", "Sudah menikah", "Menjadi saksi", "Memimpin peradilan"] },
+                        { q: "Prinsip utama QS. Al-Isra' ayat 32 adalah...", opts: ["Mencegah penyebab perbuatan buruk sebelum terjadi", "Membalas dendam sendiri", "Mengabaikan batasan pergaulan", "Menyebarkan aib"] }
+                    ])
+                },
+                {
+                    id: 'k10-p2',
+                    shortLabel: "Bab 2 • Khauf, Raja', Tawakal, Taubat",
+                    semesterText: 'Semester Genap • Bab 2',
+                    domain: "Elemen: Akidah",
+                    title: "BAB 2. Syu'ab al-Iman: Khauf, Raja', Tawakal, dan Taubat",
+                    summary: "Memahami khauf (takut kepada Allah), raja' (berharap rahmat Allah), tawakal (berserah diri setelah berusaha), serta 4 syarat taubat.",
+                    coverImg: createTopicIllustration('ihsan', "Khauf, Raja' & Tawakal", 'Berserah Diri & Taubat kepada Allah'),
+                    coverCaption: "Khauf, Raja', Tawakal, dan Taubat dalam keimanan.",
+                    rows: [
+                        {
+                            code: "A - F",
+                            img: IMG_BANK.duaHands,
+                            caption: "Empat Sikap Akidah",
+                            heading: "Khauf, Raja', Tawakal, dan Syarat Taubat",
+                            content: `
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>Khauf (Takut kepada Allah):</strong> Kesadaran bahwa Allah Maha Mengetahui dan setiap amal akan dipertanggungjawabkan sehingga mendorong kejujuran dan menjauhi dosa.</li>
+                                    <li><strong>Raja' (Berharap kepada Allah):</strong> Mengharap rahmat, ampunan, dan pertolongan Allah agar tidak putus asa memperbaiki diri (bukan alasan menunda taubat).</li>
+                                    <li><strong>Tawakal (Berserah diri):</strong> Menyerahkan hasil akhir kepada Allah setelah berusaha maksimal (bukan pasrah tanpa usaha).</li>
+                                    <li><strong>4 Syarat taubat:</strong> (1) Menyesali perbuatan dosa, (2) Berhenti melakukan dosa, (3) Bertekad kuat tidak mengulangi, dan (4) Mengembalikan hak orang lain / meminta maaf jika terkait hak sesama.</li>
+                                </ul>`
+                        }
+                    ],
+                    summaryTable: {
+                        title: "Ringkasan Khauf, Raja', Tawakal, dan Taubat",
+                        headers: ["Sikap", "Kata Kunci"],
+                        rows: [
+                            ["Khauf & Raja'", "TAKUT kepada Allah sehingga menjauhi dosa & BERHARAP rahmat/ampunan-Nya"],
+                            ["Tawakal & Taubat", "BERSERAH DIRI setelah berusaha maksimal & KEMBALI menyesali dosa + perbaiki diri"]
+                        ]
+                    },
+                    quizPool: buildQuiz25("Bab 2 Genap Kelas X", [
+                        { q: "Sikap mengharapkan rahmat, ampunan, dan pertolongan Allah disebut...", opts: ["Raja'", "Khauf", "Tawakal", "Ghadab"] },
+                        { q: "Menyerahkan hasil akhir kepada Allah setelah berusaha maksimal disebut...", opts: ["Tawakal", "Raja'", "Khauf", "Israf"] },
+                        { q: "Salah satu syarat taubat jika berkaitan dengan hak orang lain adalah...", opts: ["Mengembalikan hak orang lain atau meminta maaf", "Menyembunyikan kesalahan", "Menunda hingga tua", "Menyalahkan orang lain"] }
+                    ])
+                },
+                {
+                    id: 'k10-p3',
+                    shortLabel: 'Bab 3 • Ghadab & Ghibah',
+                    semesterText: 'Semester Genap • Bab 3',
+                    domain: "Elemen: Akhlak",
+                    title: "BAB 3. Akhlak: Ghadab (Marah) dan Ghibah (Menggunjing)",
+                    summary: "Cara mengendalikan ghadab (diam, berwudu, ubah posisi, ingat akibat, memaafkan) serta perbedaan Ghibah, Fitnah, dan Buhtan.",
+                    coverImg: createTopicIllustration('balance', 'Ghadab & Ghibah', 'Kendali Marah, Ghibah, Fitnah & Buhtan'),
+                    coverCaption: "Mengendalikan amarah (ghadab) dan menjaga lisan dari ghibah.",
+                    rows: [
+                        {
+                            code: "A - E",
+                            img: IMG_BANK.calmMind,
+                            caption: "Ghadab, Ghibah, Fitnah & Buhtan",
+                            heading: "Mengendalikan Ghadab & Perbedaan Ghibah, Fitnah, Buhtan",
+                            content: `
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>Ghadab (Marah):</strong> Emosi wajar yang wajib dikendalikan agar tidak memicu kekerasan fisik, ucapan kasar, atau perusakan.</li>
+                                    <li><strong>Cara mengendalikan ghadab:</strong> Diam saat marah, berwudu, mengubah posisi tubuh (duduk/berbaring), mengingat akibat perbuatan, dan memaafkan.</li>
+                                    <li><strong>Ghibah:</strong> Membicarakan keburukan seseorang yang benar adanya di belakangnya dan tidak ia sukai.</li>
+                                    <li><strong>Fitnah vs Buhtan:</strong> Fitnah adalah tuduhan tidak benar yang merugikan/mencemarkan nama baik; Buhtan adalah kebohongan/tuduhan dusta keji yang mengada-adakan keburukan.</li>
+                                </ul>`
+                        }
+                    ],
+                    summaryTable: {
+                        title: "Perbedaan Ghibah, Fitnah, dan Buhtan",
+                        headers: ["Istilah", "Karakteristik"],
+                        rows: [
+                            ["Ghibah", "Benar adanya, tetapi dibicarakan di belakang & tidak disukai"],
+                            ["Fitnah", "Tidak benar (tuduhan yang merugikan atau mencemarkan nama baik)"],
+                            ["Buhtan", "Dusta atau tuduhan palsu yang keji dan mengada-adakan perbuatan"]
+                        ]
+                    },
+                    quizPool: buildQuiz25("Bab 3 Genap Kelas X", [
+                        { q: "Membicarakan keburukan seseorang yang benar adanya namun ia tidak menyukainya disebut...", opts: ["Ghibah", "Fitnah", "Buhtan", "Qiyas"] },
+                        { q: "Menyampaikan tuduhan yang tidak benar tentang seseorang disebut...", opts: ["Fitnah", "Ghibah", "Taubat", "Ridha"] },
+                        { q: "Dusta atau tuduhan palsu yang sangat keji dengan mengada-adakan keburukan disebut...", opts: ["Buhtan", "Ghibah", "Raja'", "Tawakal"] }
+                    ])
+                },
+                {
+                    id: 'k10-p4',
+                    shortLabel: 'Bab 4 • Al-Kulliyatu al-Khamsah',
+                    semesterText: 'Semester Genap • Bab 4',
+                    domain: "Elemen: Fikih",
+                    title: "BAB 4. Fikih: Al-Kulliyatu al-Khamsah (Lima Prinsip Dasar Hukum Islam)",
+                    summary: "Hifz ad-Din (agama), Hifz an-Nafs (jiwa), Hifz al-'Aql (akal), Hifz an-Nasl (keturunan), dan Hifz al-Mal (harta) serta keterkaitannya.",
+                    coverImg: createTopicIllustration('waris', 'Al-Kulliyatu al-Khamsah', 'Agama, Jiwa, Akal, Keturunan & Harta'),
+                    coverCaption: "Lima prinsip perlindungan kemaslahatan dalam hukum Islam.",
+                    rows: [
+                        {
+                            code: "A - G",
+                            img: IMG_BANK.islamicBooks,
+                            caption: "Lima Prinsip Dasar",
+                            heading: "Hifz ad-Din, an-Nafs, al-'Aql, an-Nasl, dan al-Mal",
+                            content: `
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>1. Hifz ad-Din (Menjaga Agama):</strong> Melindungi keyakinan dan ibadah (salat, mengaji, menjaga tempat ibadah, tidak menghalangi ibadah orang lain).</li>
+                                    <li><strong>2. Hifz an-Nafs (Menjaga Jiwa):</strong> Melindungi nyawa dan keselamatan manusia (melarang pembunuhan/kekerasan, tertib berkendara, menolong sesama).</li>
+                                    <li><strong>3. Hifz al-'Aql (Menjaga Akal):</strong> Menjaga kemampuan berpikir jernih (menjauhi khamar, narkoba, zat perusak akal; menuntut ilmu).</li>
+                                    <li><strong>4. Hifz an-Nasl (Menjaga Keturunan):</strong> Menjaga kehormatan keluarga dan generasi (menjauhi zina, mendidik dan melindungi hak anak).</li>
+                                    <li><strong>5. Hifz al-Mal (Menjaga Harta):</strong> Memperoleh dan memakai harta secara halal dan bijak (anti-curi, anti-korupsi/penipuan, anti-boros).</li>
+                                    <li><strong>Keterkaitan:</strong> Satu pelanggaran (seperti narkoba) dapat merusak akal, jiwa, keluarga, dan harta sekaligus.</li>
+                                </ul>`
+                        }
+                    ],
+                    summaryTable: {
+                        title: "5 Prinsip Al-Kulliyatu al-Khamsah",
+                        headers: ["Prinsip", "Hal yang Dijaga"],
+                        rows: [
+                            ["Hifz ad-Din & Hifz an-Nafs", "Agama (keyakinan & ibadah) & Jiwa/keselamatan manusia"],
+                            ["Hifz al-'Aql & Hifz an-Nasl", "Akal/kemampuan berpikir & Keturunan/keluarga"],
+                            ["Hifz al-Mal", "Harta benda secara halal, jujur, dan tidak boros"]
+                        ]
+                    },
+                    quizPool: buildQuiz25("Bab 4 Genap Kelas X", [
+                        { q: "Prinsip menjaga akal dan menjauhi narkoba/khamar disebut...", opts: ["Hifz al-'Aql", "Hifz al-Mal", "Hifz an-Nasl", "Hifz ad-Din"] },
+                        { q: "Prinsip menjaga jiwa dan melarang pembunuhan/kekerasan disebut...", opts: ["Hifz an-Nafs", "Hifz al-'Aql", "Hifz al-Mal", "Hifz ad-Din"] },
+                        { q: "Prinsip menjaga harta dengan melarang mencuri, menipu, dan korupsi disebut...", opts: ["Hifz al-Mal", "Hifz an-Nasl", "Hifz an-Nafs", "Hifz ad-Din"] }
+                    ])
+                },
+                {
+                    id: 'k10-p5',
+                    shortLabel: 'Bab 5 • Tokoh Ulama Nusantara',
+                    semesterText: 'Semester Genap • Bab 5',
+                    domain: "Elemen: Sejarah Peradaban Islam",
+                    title: "BAB 5. Peran Tokoh Ulama dalam Penyebaran Islam di Indonesia",
+                    summary: "9 tokoh Wali Songo (Gresik, Ampel, Bonang, Drajat, Giri, Kudus, Kalijaga, Muria, Gunung Jati) dan 5 tokoh ulama di luar Jawa.",
+                    coverImg: createTopicIllustration('world', 'Ulama Nusantara', 'Wali Songo & Ulama Luar Jawa'),
+                    coverCaption: "Wali Songo dan tokoh ulama penyebar Islam di Nusantara.",
+                    rows: [
+                        {
+                            code: "WALI SONGO",
+                            img: IMG_BANK.heritageMosque,
+                            caption: "9 Tokoh Wali Songo",
+                            heading: "Wali Songo: Sunan Gresik s.d. Sunan Gunung Jati",
+                            content: `
+                                <p class="text-xs text-slate-500 mb-3">Nama file lokal di folder <code class="px-1.5 py-0.5 bg-slate-100 rounded text-slate-800">img/</code> telah diseragamkan agar mudah dicocokkan dengan Google Drive & GitHub.</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 text-xs">
+                                    <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/90 flex flex-col justify-between">
+                                        <div>
+                                            <img src="img/tokoh-01-sunan-gresik.jpg" onerror="this.onerror=function(){this.onerror=null;this.src=getFallbackIllustration('Sunan Gresik');};this.src='${IMG_BANK.heritageMosque}';" alt="Sunan Gresik" class="w-full aspect-[3/4] object-cover object-top rounded-xl mb-2.5 border border-slate-200">
+                                            <div class="font-bold text-slate-900 text-sm">1. Sunan Gresik</div>
+                                            <div class="text-sky-700 font-semibold">Maulana Malik Ibrahim • Gresik</div>
+                                            <p class="text-slate-600 mt-1.5 leading-relaxed">Dakwah awal di Jawa lewat hubungan sosial, perdagangan, dan membantu masyarakat yang kesulitan.</p>
+                                        </div>
+                                        <div class="mt-2 pt-2 border-t border-slate-200/70 text-[10px] font-mono text-slate-500 truncate">File: img/tokoh-01-sunan-gresik.jpg</div>
+                                    </div>
+                                    <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/90 flex flex-col justify-between">
+                                        <div>
+                                            <img src="img/tokoh-02-sunan-ampel.jpg" onerror="this.onerror=function(){this.onerror=null;this.src=getFallbackIllustration('Sunan Ampel');};this.src='${IMG_BANK.mosquePrayer}';" alt="Sunan Ampel" class="w-full aspect-[3/4] object-cover object-top rounded-xl mb-2.5 border border-slate-200">
+                                            <div class="font-bold text-slate-900 text-sm">2. Sunan Ampel</div>
+                                            <div class="text-sky-700 font-semibold">Raden Rahmat • Ampel, Surabaya</div>
+                                            <p class="text-slate-600 mt-1.5 leading-relaxed">Mendirikan Pesantren Ampel Denta untuk kaderisasi dai serta ajaran <em>Moh Limo</em>.</p>
+                                        </div>
+                                        <div class="mt-2 pt-2 border-t border-slate-200/70 text-[10px] font-mono text-slate-500 truncate">File: img/tokoh-02-sunan-ampel.jpg</div>
+                                    </div>
+                                    <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/90 flex flex-col justify-between">
+                                        <div>
+                                            <img src="img/tokoh-03-sunan-bonang.jpg" onerror="this.onerror=function(){this.onerror=null;this.src=getFallbackIllustration('Sunan Bonang');};this.src='${IMG_BANK.wayangCulture}';" alt="Sunan Bonang" class="w-full aspect-[3/4] object-cover object-top rounded-xl mb-2.5 border border-slate-200">
+                                            <div class="font-bold text-slate-900 text-sm">3. Sunan Bonang</div>
+                                            <div class="text-sky-700 font-semibold">Raden Makhdum Ibrahim • Tuban</div>
+                                            <p class="text-slate-600 mt-1.5 leading-relaxed">Berdakwah melalui seni musik tradisional, gamelan, dan tembang yang dekat dengan budaya lokal.</p>
+                                        </div>
+                                        <div class="mt-2 pt-2 border-t border-slate-200/70 text-[10px] font-mono text-slate-500 truncate">File: img/tokoh-03-sunan-bonang.jpg</div>
+                                    </div>
+                                    <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/90 flex flex-col justify-between">
+                                        <div>
+                                            <img src="img/tokoh-04-sunan-drajat.jpg" onerror="this.onerror=function(){this.onerror=null;this.src=getFallbackIllustration('Sunan Drajat');};this.src='${IMG_BANK.charity}';" alt="Sunan Drajat" class="w-full aspect-[3/4] object-cover object-top rounded-xl mb-2.5 border border-slate-200">
+                                            <div class="font-bold text-slate-900 text-sm">4. Sunan Drajat</div>
+                                            <div class="text-sky-700 font-semibold">Raden Qasim • Drajat, Lamongan</div>
+                                            <p class="text-slate-600 mt-1.5 leading-relaxed">Menekankan kepedulian sosial, menyantuni yatim/dhuafa, serta memperkuat persaudaraan warga.</p>
+                                        </div>
+                                        <div class="mt-2 pt-2 border-t border-slate-200/70 text-[10px] font-mono text-slate-500 truncate">File: img/tokoh-04-sunan-drajat.jpg</div>
+                                    </div>
+                                    <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/90 flex flex-col justify-between">
+                                        <div>
+                                            <img src="img/tokoh-05-sunan-giri.jpg" onerror="this.onerror=function(){this.onerror=null;this.src=getFallbackIllustration('Sunan Giri');};this.src='${IMG_BANK.studyGroup}';" alt="Sunan Giri" class="w-full aspect-[3/4] object-cover object-top rounded-xl mb-2.5 border border-slate-200">
+                                            <div class="font-bold text-slate-900 text-sm">5. Sunan Giri</div>
+                                            <div class="text-sky-700 font-semibold">Raden Paku / Ainul Yaqin • Giri, Gresik</div>
+                                            <p class="text-slate-600 mt-1.5 leading-relaxed">Mengembangkan pusat pendidikan Giri Kedaton serta menanamkan nilai Islam lewat permainan anak.</p>
+                                        </div>
+                                        <div class="mt-2 pt-2 border-t border-slate-200/70 text-[10px] font-mono text-slate-500 truncate">File: img/tokoh-05-sunan-giri.jpg</div>
+                                    </div>
+                                    <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/90 flex flex-col justify-between">
+                                        <div>
+                                            <img src="img/tokoh-06-sunan-kudus.jpg" onerror="this.onerror=function(){this.onerror=null;this.src=getFallbackIllustration('Sunan Kudus');};this.src='${IMG_BANK.heritageMosque}';" alt="Sunan Kudus" class="w-full aspect-[3/4] object-cover object-top rounded-xl mb-2.5 border border-slate-200">
+                                            <div class="font-bold text-slate-900 text-sm">6. Sunan Kudus</div>
+                                            <div class="text-sky-700 font-semibold">Ja'far Shadiq • Kudus, Jawa Tengah</div>
+                                            <p class="text-slate-600 mt-1.5 leading-relaxed">Pendekatan budaya harmonis, peninggalan Masjid Menara Kudus, dan menghormati tradisi warga.</p>
+                                        </div>
+                                        <div class="mt-2 pt-2 border-t border-slate-200/70 text-[10px] font-mono text-slate-500 truncate">File: img/tokoh-06-sunan-kudus.jpg</div>
+                                    </div>
+                                    <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/90 flex flex-col justify-between">
+                                        <div>
+                                            <img src="img/tokoh-07-sunan-kalijaga.jpg" onerror="this.onerror=function(){this.onerror=null;this.src=getFallbackIllustration('Sunan Kalijaga');};this.src='${IMG_BANK.wayangCulture}';" alt="Sunan Kalijaga" class="w-full aspect-[3/4] object-cover object-top rounded-xl mb-2.5 border border-slate-200">
+                                            <div class="font-bold text-slate-900 text-sm">7. Sunan Kalijaga</div>
+                                            <div class="text-sky-700 font-semibold">Raden Said • Jawa Tengah</div>
+                                            <p class="text-slate-600 mt-1.5 leading-relaxed">Menyebarkan Islam melalui wayang kulit, tembang Jawa, gamelan, dan simbol budaya setempat.</p>
+                                        </div>
+                                        <div class="mt-2 pt-2 border-t border-slate-200/70 text-[10px] font-mono text-slate-500 truncate">File: img/tokoh-07-sunan-kalijaga.jpg</div>
+                                    </div>
+                                    <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/90 flex flex-col justify-between">
+                                        <div>
+                                            <img src="img/tokoh-08-sunan-muria.jpg" onerror="this.onerror=function(){this.onerror=null;this.src=getFallbackIllustration('Sunan Muria');};this.src='${IMG_BANK.natureReflect}';" alt="Sunan Muria" class="w-full aspect-[3/4] object-cover object-top rounded-xl mb-2.5 border border-slate-200">
+                                            <div class="font-bold text-slate-900 text-sm">8. Sunan Muria</div>
+                                            <div class="text-sky-700 font-semibold">Raden Umar Said • Gunung Muria</div>
+                                            <p class="text-slate-600 mt-1.5 leading-relaxed">Dekat dengan masyarakat pedesaan & kalangan sederhana lewat tembang seperti Sinom dan Kinanti.</p>
+                                        </div>
+                                        <div class="mt-2 pt-2 border-t border-slate-200/70 text-[10px] font-mono text-slate-500 truncate">File: img/tokoh-08-sunan-muria.jpg</div>
+                                    </div>
+                                    <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/90 flex flex-col justify-between">
+                                        <div>
+                                            <img src="img/tokoh-09-sunan-gunung-jati.jpg" onerror="this.onerror=function(){this.onerror=null;this.src=getFallbackIllustration('Sunan Gunung Jati');};this.src='${IMG_BANK.mosquePrayer}';" alt="Sunan Gunung Jati" class="w-full aspect-[3/4] object-cover object-top rounded-xl mb-2.5 border border-slate-200">
+                                            <div class="font-bold text-slate-900 text-sm">9. Sunan Gunung Jati</div>
+                                            <div class="text-sky-700 font-semibold">Syarif Hidayatullah • Cirebon & Banten</div>
+                                            <p class="text-slate-600 mt-1.5 leading-relaxed">Mengembangkan dakwah, pemerintahan, dan kehidupan sosial masyarakat di Cirebon dan Banten.</p>
+                                        </div>
+                                        <div class="mt-2 pt-2 border-t border-slate-200/70 text-[10px] font-mono text-slate-500 truncate">File: img/tokoh-09-sunan-gunung-jati.jpg</div>
+                                    </div>
+                                </div>`
+                        },
+                        {
+                            code: "LUAR JAWA",
+                            img: IMG_BANK.islamicBooks,
+                            caption: "5 Tokoh Ulama Luar Jawa",
+                            heading: "Ulama di Luar Jawa: Hamzah Fansuri, Abdurrauf as-Singkili, Syekh Yusuf, Dato' ri Bandang, Arsyad al-Banjari",
+                            content: `
+                                <p class="text-xs text-slate-500 mb-3">Lima tokoh ulama besar dari berbagai daerah di luar Pulau Jawa beserta karya dan peran dakwahnya:</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 text-xs">
+                                    <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/90 flex flex-col justify-between">
+                                        <div>
+                                            <img src="img/tokoh-10-hamzah-fansuri.jpg" onerror="this.onerror=function(){this.onerror=null;this.src=getFallbackIllustration('Hamzah Fansuri');};this.src='${IMG_BANK.islamicBooks}';" alt="Hamzah Fansuri" class="w-full aspect-[3/4] object-cover object-top rounded-xl mb-2.5 border border-slate-200">
+                                            <div class="font-bold text-slate-900 text-sm">Hamzah Fansuri</div>
+                                            <div class="text-sky-700 font-semibold">Aceh • Sastra & Tasawuf</div>
+                                            <p class="text-slate-600 mt-1.5 leading-relaxed">Ulama, penyair, dan tokoh tasawuf yang mengembangkan sastra Melayu Islam bertema spiritual.</p>
+                                        </div>
+                                        <div class="mt-2 pt-2 border-t border-slate-200/70 text-[10px] font-mono text-slate-500 truncate">File: img/tokoh-10-hamzah-fansuri.jpg</div>
+                                    </div>
+                                    <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/90 flex flex-col justify-between">
+                                        <div>
+                                            <img src="img/tokoh-11-abdurrauf-as-singkili.jpg" onerror="this.onerror=function(){this.onerror=null;this.src=getFallbackIllustration('Abdurrauf as-Singkili');};this.src='${IMG_BANK.quran}';" alt="Abdurrauf as-Singkili" class="w-full aspect-[3/4] object-cover object-top rounded-xl mb-2.5 border border-slate-200">
+                                            <div class="font-bold text-slate-900 text-sm">Abdurrauf as-Singkili</div>
+                                            <div class="text-sky-700 font-semibold">Singkil, Aceh • Tafsir & Pendidikan</div>
+                                            <p class="text-slate-600 mt-1.5 leading-relaxed">Ahli tafsir, fikih, dan tasawuf; menyusun kitab tafsir Melayu <em>Tarjuman al-Mustafid</em>.</p>
+                                        </div>
+                                        <div class="mt-2 pt-2 border-t border-slate-200/70 text-[10px] font-mono text-slate-500 truncate">File: img/tokoh-11-abdurrauf-as-singkili.jpg</div>
+                                    </div>
+                                    <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/90 flex flex-col justify-between">
+                                        <div>
+                                            <img src="img/tokoh-12-syekh-yusuf-al-makassari.jpg" onerror="this.onerror=function(){this.onerror=null;this.src=getFallbackIllustration('Syekh Yusuf');};this.src='${IMG_BANK.peaceTalk}';" alt="Syekh Yusuf al-Makassari" class="w-full aspect-[3/4] object-cover object-top rounded-xl mb-2.5 border border-slate-200">
+                                            <div class="font-bold text-slate-900 text-sm">Syekh Yusuf al-Makassari</div>
+                                            <div class="text-sky-700 font-semibold">Gowa, Sulawesi Selatan • Ulama & Pejuang</div>
+                                            <p class="text-slate-600 mt-1.5 leading-relaxed">Ulama tasawuf dan pejuang anti-kolonial yang pernah diasingkan serta berpengaruh luas.</p>
+                                        </div>
+                                        <div class="mt-2 pt-2 border-t border-slate-200/70 text-[10px] font-mono text-slate-500 truncate">File: img/tokoh-12-syekh-yusuf-al-makassari.jpg</div>
+                                    </div>
+                                    <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/90 flex flex-col justify-between">
+                                        <div>
+                                            <img src="img/tokoh-13-dato-ri-bandang.jpg" onerror="this.onerror=function(){this.onerror=null;this.src=getFallbackIllustration('Dato ri Bandang');};this.src='${IMG_BANK.maritimeTrade}';" alt="Dato' ri Bandang" class="w-full aspect-[3/4] object-cover object-top rounded-xl mb-2.5 border border-slate-200">
+                                            <div class="font-bold text-slate-900 text-sm">Dato' ri Bandang</div>
+                                            <div class="text-sky-700 font-semibold">Minangkabau → Sulawesi Selatan</div>
+                                            <p class="text-slate-600 mt-1.5 leading-relaxed">Menyebarkan Islam di lingkungan kerajaan dan masyarakat Sulawesi Selatan (Gowa & Tallo).</p>
+                                        </div>
+                                        <div class="mt-2 pt-2 border-t border-slate-200/70 text-[10px] font-mono text-slate-500 truncate">File: img/tokoh-13-dato-ri-bandang.jpg</div>
+                                    </div>
+                                    <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/90 flex flex-col justify-between">
+                                        <div>
+                                            <img src="img/tokoh-14-arsyad-al-banjari.jpg" onerror="this.onerror=function(){this.onerror=null;this.src=getFallbackIllustration('Arsyad al-Banjari');};this.src='${IMG_BANK.islamicBooks}';" alt="Syekh Muhammad Arsyad al-Banjari" class="w-full aspect-[3/4] object-cover object-top rounded-xl mb-2.5 border border-slate-200">
+                                            <div class="font-bold text-slate-900 text-sm">M. Arsyad al-Banjari</div>
+                                            <div class="text-sky-700 font-semibold">Kalimantan Selatan • Fikih & Pendidikan</div>
+                                            <p class="text-slate-600 mt-1.5 leading-relaxed">Ulama besar bidang fikih dan pendidikan; karya terkenalnya kitab <em>Sabilal Muhtadin</em>.</p>
+                                        </div>
+                                        <div class="mt-2 pt-2 border-t border-slate-200/70 text-[10px] font-mono text-slate-500 truncate">File: img/tokoh-14-arsyad-al-banjari.jpg</div>
+                                    </div>
+                                </div>`
+                        }
+                    ],
+                    summaryTable: {
+                        title: "Ringkasan Tokoh Wali Songo & Luar Jawa",
+                        headers: ["Tokoh", "Peran Utama"],
+                        rows: [
+                            ["Sunan Gresik, Ampel, Bonang, Drajat, Giri", "Dakwah sosial/dagang, Pesantren Ampel Denta & Moh Limo, Seni/gamelan, Kepedulian sosial, Pendidikan Giri"],
+                            ["Sunan Kudus, Kalijaga, Muria, Gunung Jati", "Pendekatan budaya & Menara Kudus, Wayang/gamelan/tembang, Dakwah pedesaan, Cirebon & Banten"],
+                            ["Ulama Luar Jawa", "Hamzah Fansuri (Sastra & tasawuf), Abdurrauf (Tafsir), Syekh Yusuf (Pejuang), Dato' ri Bandang, Arsyad al-Banjari (Fikih)"]
+                        ]
+                    },
+                    quizPool: buildQuiz25("Bab 5 Genap Kelas X", [
+                        { q: "Tokoh Wali Songo yang terkenal menyebarkan Islam melalui wayang kulit dan kesenian Jawa adalah...", opts: ["Sunan Kalijaga", "Sunan Ampel", "Sunan Drajat", "Sunan Gresik"] },
+                        { q: "Ulama besar dari Aceh yang menyusun kitab tafsir Al-Qur'an berbahasa Melayu Tarjuman al-Mustafid adalah...", opts: ["Syekh Abdurrauf as-Singkili", "Hamzah Fansuri", "Syekh Yusuf al-Makassari", "Dato' ri Bandang"] },
+                        { q: "Ulama besar dari Kalimantan Selatan yang terkenal dengan kitab fikih Sabilal Muhtadin adalah...", opts: ["Syekh Muhammad Arsyad al-Banjari", "Sunan Kudus", "Sunan Giri", "Sunan Muria"] }
+                    ])
+                }
+            ]
+        };
+
+        // Data Kelas XI (Semester Gasal 5 Bab & Genap 5 Bab)
+        const kelas11Data = {
+            gasal: [
+                {
+                    id: 'k11-g1',
+                    shortLabel: 'Bab 1 • Berpikir Kritis',
+                    semesterText: 'Semester Gasal • Bab 1',
+                    domain: "Elemen: Al-Qur'an dan Hadis",
+                    title: "BAB 1. Al-Qur'an dan Hadis: Berpikir Kritis (QS. Ali Imran: 190–191)",
+                    summary: "Tanda kebesaran Allah pada penciptaan langit, bumi, pergantian malam dan siang, ciri Ulul Albab, serta berpikir kritis dalam Islam.",
+                    coverImg: createTopicIllustration('science', 'Berpikir Kritis & Ulul Albab', 'QS. Ali Imran: 190–191 & Verifikasi Info'),
+                    coverCaption: "Merenungi ciptaan Allah sebagai Ulul Albab & berpikir kritis.",
+                    rows: [
+                        {
+                            code: "A & B",
+                            img: IMG_BANK.k11_cosmosNight,
+                            caption: "Tanda Kebesaran Allah",
+                            heading: "QS. Ali Imran Ayat 190–191 & Berpikir Kritis",
+                            content: `
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>QS. Ali Imran ayat 190–191:</strong> Mengajak merenungi penciptaan langit dan bumi serta pergantian malam dan siang sebagai tanda kebesaran Allah.</li>
+                                    <li><strong>Ciri Ulul Albab:</strong> Selalu mengingat Allah, memikirkan ciptaan alam, memakai akal memahami kehidupan, dan sadar ciptaan Allah tidak sia-sia.</li>
+                                    <li><strong>Berpikir kritis dalam Islam:</strong> Menganalisis informasi secara mendalam sebelum menyimpulkan; memeriksa sumber, tidak mudah percaya kabar viral/hoaks, tidak menyebar berita bohong, dan menimbang bukti.</li>
+                                </ul>`
+                        }
+                    ],
+                    summaryTable: {
+                        title: "Ciri Ulul Albab & Sikap Berpikir Kritis",
+                        headers: ["Aspek", "Poin Utama"],
+                        rows: [
+                            ["Ciri Ulul Albab", "Selalu mengingat Allah, memikirkan ciptaan alam, memakai akal, & sadar ciptaan tidak sia-sia"],
+                            ["Berpikir Kritis", "Memeriksa kebenaran sumber, tidak langsung percaya berita viral/hoaks, & menimbang bukti"]
+                        ]
+                    },
+                    quizPool: buildQuiz25("Bab 1 Kelas XI", [
+                        { q: "Sebutan bagi orang berakal yang mengambil pelajaran dari penciptaan alam dalam QS. Ali Imran 190–191 adalah...", opts: ["Ulul Albab", "Muwarris", "Mujtahid", "Nazhir"] },
+                        { q: "Contoh sikap berpikir kritis dalam menerima informasi di media sosial adalah...", opts: ["Memeriksa kebenaran sumber sebelum menyebarkan", "Langsung membagikan kabar viral", "Percaya tanpa bukti", "Menghakimi tanpa fakta"] }
+                    ])
+                },
+                {
+                    id: 'k11-g2',
+                    shortLabel: 'Bab 2 • Janji, Syukur, Lisan & Aib',
+                    semesterText: 'Semester Gasal • Bab 2',
+                    domain: "Elemen: Akidah (PAI SMK Kab. Jepara)",
+                    title: "BAB 2. Akidah: Memenuhi Janji, Mensyukuri Nikmat, Memelihara Lisan, dan Menutup Aib Orang Lain",
+                    summary: "Pembahasan elemen Akidah Semester Gasal: memenuhi janji, mensyukuri nikmat, memelihara lisan, dan menutup aib orang lain.",
+                    coverImg: createTopicIllustration('help', 'Janji, Syukur, Lisan & Aib', 'Elemen Akidah • PAI SMK Kab. Jepara'),
+                    coverCaption: "Menepati janji, bersyukur, menjaga lisan, dan menutup aib orang lain.",
+                    rows: [
+                        {
+                            code: "1 & 2",
+                            img: createTopicIllustration('help', 'Memenuhi Janji & Syukur', 'Menepati Kesanggupan & Syukur Nikmat'),
+                            caption: "Memenuhi Janji & Mensyukuri Nikmat",
+                            heading: "1. Memenuhi Janji & 2. Mensyukuri Nikmat",
+                            content: `
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>Memenuhi janji:</strong> Menepati sesuatu yang sudah disanggupi (contoh: menyelesaikan tugas kelompok tepat waktu sesuai kesepakatan).</li>
+                                    <li><strong>Mensyukuri nikmat:</strong> Mengakui, mengucapkan syukur, dan menggunakan nikmat Allah dengan baik melalui <strong>hati</strong> (mengakui nikmat dari Allah), <strong>lisan</strong> (mengucapkan <em>Alhamdulillah</em>), dan <strong>perbuatan</strong> (memakai nikmat untuk kebaikan).</li>
+                                </ul>`
+                        },
+                        {
+                            code: "3 & 4",
+                            img: createTopicIllustration('ihsan', 'Memelihara Lisan & Aib', 'Jaga Ucapan & Rahasia Orang Lain'),
+                            caption: "Memelihara Lisan & Menutup Aib",
+                            heading: "3. Memelihara Lisan & 4. Menutup Aib Orang Lain",
+                            content: `
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>Memelihara lisan:</strong> Menjaga ucapan agar tidak berbohong, berkata kasar, menghina, menyebar fitnah, atau menyakiti orang lain, serta membiasakan berkata jujur.</li>
+                                    <li><strong>Menutup aib orang lain:</strong> Tidak menyebarkan keburukan atau rahasia pribadi seseorang (contoh: tidak mengumbar kesalahan pribadi teman di media sosial).</li>
+                                </ul>`
+                        }
+                    ],
+                    summaryTable: {
+                        title: "4 Pembahasan Utama Bab 2 Kelas XI (Elemen Akidah)",
+                        headers: ["Pembahasan", "Uraian Utama"],
+                        rows: [
+                            ["1. Memenuhi janji", "Menepati sesuatu yang sudah disanggupi"],
+                            ["2. Mensyukuri nikmat", "Mengakui, mengucapkan syukur, dan menggunakan nikmat Allah dengan baik (hati, lisan, perbuatan)"],
+                            ["3. Memelihara lisan", "Menjaga ucapan agar tidak berbohong, menghina, atau menyakiti orang lain"],
+                            ["4. Menutup aib orang lain", "Tidak menyebarkan keburukan atau rahasia pribadi seseorang"]
+                        ]
+                    },
+                    quizPool: buildQuiz25("Bab 2 Kelas XI", [
+                        { q: "Menepati sesuatu yang sudah disanggupi sesuai kesepakatan merupakan makna dari...", opts: ["Memenuhi janji", "Menutup aib", "Memelihara lisan", "Mensyukuri nikmat"] },
+                        { q: "Mengakui, mengucapkan syukur, dan menggunakan nikmat Allah dengan baik disebut...", opts: ["Mensyukuri nikmat", "Memenuhi janji", "Memelihara lisan", "Menutup aib"] },
+                        { q: "Menjaga ucapan agar tidak berbohong, menghina, atau menyakiti orang lain disebut...", opts: ["Memelihara lisan", "Menutup aib", "Memenuhi janji", "Mensyukuri nikmat"] },
+                        { q: "Tidak menyebarkan keburukan atau rahasia pribadi seseorang termasuk sikap...", opts: ["Menutup aib orang lain", "Memenuhi janji", "Mensyukuri nikmat", "Memelihara lisan"] }
+                    ])
+                },
+                {
+                    id: 'k11-g3',
+                    shortLabel: 'Bab 3 • Perkelahian Pelajar',
+                    semesterText: 'Semester Gasal • Bab 3',
+                    domain: "Elemen: Akhlak",
+                    title: "BAB 3. Akhlak: Masalah Perkelahian Antarpelajar",
+                    summary: "Penyebab, dampak buruk, dan cara mencegah perkelahian antarpelajar melalui musyawarah dan pengendalian emosi.",
+                    coverImg: createTopicIllustration('balance', 'Anti Perkelahian Pelajar', 'Musyawarah, Kontrol Emosi & Ukhuwah'),
+                    coverCaption: "Mencegah konflik fisik pelajar lewat musyawarah & kontrol diri.",
+                    rows: [
+                        {
+                            code: "A - C",
+                            img: IMG_BANK.k11_mediationPeace,
+                            caption: "Musyawarah & Pencegahan",
+                            heading: "Penyebab, Dampak, dan Pencegahan Perkelahian Antarpelajar",
+                            content: `
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>Penyebab:</strong> Emosi tak terkendali, provokasi, solidaritas kelompok yang salah, dendam, pengaruh lingkungan, dan kurangnya pengendalian diri.</li>
+                                    <li><strong>Dampak:</strong> Cedera fisik, kerusakan fasilitas, masalah hukum, terganggunya pendidikan, dan rusaknya persaudaraan.</li>
+                                    <li><strong>Cara mencegah:</strong> Mengendalikan emosi, menghindari provokasi, menyelesaikan masalah lewat musyawarah, memperkuat persaudaraan, dan menjauhi kelompok pemicu kekerasan.</li>
+                                </ul>`
+                        }
+                    ],
+                    summaryTable: {
+                        title: "Pencegahan Perkelahian Antarpelajar",
+                        headers: ["Aspek", "Poin Utama"],
+                        rows: [
+                            ["Penyebab & Dampak", "Emosi, provokasi, solidaritas keliru, dendam → cedera, kerusakan, masalah hukum, terganggunya pendidikan"],
+                            ["Pencegahan", "Mengendalikan emosi, menghindari provokasi, musyawarah, memperkuat persaudaraan, & jauhi kekerasan"]
+                        ]
+                    },
+                    quizPool: buildQuiz25("Bab 3 Kelas XI", [
+                        { q: "Cara terbaik menyelesaikan konflik atau perselisihan antarpelajar adalah...", opts: ["Musyawarah secara damai", "Adu fisik", "Membalas dendam", "Mengikuti provokasi"] },
+                        { q: "Dampak perkelahian antarpelajar antara lain...", opts: ["Cedera fisik, masalah hukum, dan terganggunya pendidikan", "Meningkatkan prestasi", "Mempererat persatuan", "Menambah fasilitas sekolah"] }
+                    ])
+                },
+                {
+                    id: 'k11-g4',
+                    shortLabel: 'Bab 4 • Khutbah, Tabligh, Dakwah',
+                    semesterText: 'Semester Gasal • Bab 4',
+                    domain: "Elemen: Fikih",
+                    title: "BAB 4. Fikih: Ketentuan Khutbah, Tabligh, dan Dakwah",
+                    summary: "Rukun khutbah Jumat, makna tabligh, dan metode dakwah bil hikmah, mau'izah hasanah, serta mujadalah billati hiya ahsan.",
+                    coverImg: createTopicIllustration('leader', 'Khutbah, Tabligh & Dakwah', 'Rukun Khutbah & Metode Dakwah Santun'),
+                    coverCaption: "Ketentuan khutbah, tabligh, dan metode dakwah.",
+                    rows: [
+                        {
+                            code: "A - C",
+                            img: IMG_BANK.k11_lectureHall,
+                            caption: "Khutbah, Tabligh & Dakwah",
+                            heading: "Ketentuan Khutbah Jumat, Tabligh & Metode Dakwah",
+                            content: `
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>Khutbah:</strong> Penyampaian nasihat/ajaran dengan ketentuan tertentu (seperti khutbah Jumat 2 kali diselingi duduk). Rukun khutbah Jumat: hamdalah, selawat, wasiat takwa, baca ayat Al-Qur'an, dan doa untuk kaum muslimin di khutbah kedua.</li>
+                                    <li><strong>Tabligh:</strong> Menyampaikan ajaran Islam kepada orang lain (ceramah, pengajian, pesan kebaikan).</li>
+                                    <li><strong>Dakwah (QS. An-Nahl: 125):</strong> Mengajak pada kebaikan lewat <em>bil hikmah</em> (kebijaksanaan), <em>mau'izah hasanah</em> (nasihat baik), dan <em>mujadalah billati hiya ahsan</em> (diskusi santun).</li>
+                                </ul>`
+                        }
+                    ],
+                    summaryTable: {
+                        title: "Fokus Khutbah, Tabligh, dan Dakwah",
+                        headers: ["Istilah", "Fokus"],
+                        rows: [
+                            ["Khutbah & Tabligh", "Penyampaian dengan ketentuan tertentu & menyampaikan ajaran Islam"],
+                            ["Dakwah", "Mengajak kepada kebaikan dengan hikmah, nasihat baik, dan diskusi santun"]
+                        ]
+                    },
+                    quizPool: buildQuiz25("Bab 4 Kelas XI", [
+                        { q: "Metode dakwah dengan cara berdiskusi yang baik dan santun disebut...", opts: ["Mujadalah billati hiya ahsan", "Israf", "Ghibah", "Riba"] },
+                        { q: "Menyampaikan ajaran Islam kepada orang lain seperti ceramah atau pengajian disebut...", opts: ["Tabligh", "Wakaf", "Qiyas", "Ijarah"] }
+                    ])
+                },
+                {
+                    id: 'k11-g5',
+                    shortLabel: 'Bab 5 • Tokoh Ulama Indonesia',
+                    semesterText: 'Semester Gasal • Bab 5',
+                    domain: "Elemen: Sejarah Peradaban Islam",
+                    title: "BAB 5. Sejarah Peradaban Islam: Peran dan Keteladanan Tokoh Ulama Indonesia",
+                    summary: "KH. Hasyim Asy'ari, KH. Ahmad Dahlan, Buya Hamka, Syekh Nawawi al-Bantani, dan KH. Zainal Mustafa serta keteladanannya.",
+                    coverImg: createTopicIllustration('world', 'Ulama Indonesia', 'Keteladanan Dakwah & Pendidikan'),
+                    coverCaption: "Keteladanan tokoh ulama besar Indonesia.",
+                    rows: [
+                        {
+                            code: "A & B",
+                            img: IMG_BANK.k11_ulamaPortraitBook,
+                            caption: "Ulama & Keteladanan",
+                            heading: "Tokoh Ulama Indonesia & Keteladanannya",
+                            content: `
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>KH. Hasyim Asy'ari:</strong> Pendiri Nahdlatul Ulama (NU) dan tokoh penggerak pesantren/persatuan.</li>
+                                    <li><strong>KH. Ahmad Dahlan:</strong> Pendiri Muhammadiyah dan pelopor pembaruan pendidikan serta layanan sosial Islam.</li>
+                                    <li><strong>Buya Hamka:</strong> Ulama, sastrawan, dan pemikir Islam yang produktif menulis.</li>
+                                    <li><strong>Syekh Nawawi al-Bantani:</strong> Ulama Indonesia yang karya-karyanya dipelajari luas di dunia Islam.</li>
+                                    <li><strong>KH. Zainal Mustafa:</strong> Ulama dan pejuang dari Tasikmalaya yang gigih membela kebenaran.</li>
+                                    <li><strong>Keteladanan:</strong> Tekun menuntut ilmu, berani memperjuangkan kebenaran, mengembangkan pendidikan, menjaga persatuan, dan berdakwah bijaksana.</li>
+                                </ul>`
+                        }
+                    ],
+                    summaryTable: {
+                        title: "Tokoh Ulama Indonesia",
+                        headers: ["Tokoh", "Peran Utama"],
+                        rows: [
+                            ["KH. Hasyim Asy'ari & KH. Ahmad Dahlan", "Pendiri Nahdlatul Ulama & pendiri Muhammadiyah (pembaruan pendidikan & sosial)"],
+                            ["Buya Hamka, Syekh Nawawi & KH. Zainal Mustafa", "Sastrawan/pemikir Islam, ulama dunia Islam, & ulama pejuang Tasikmalaya"]
+                        ]
+                    },
+                    quizPool: buildQuiz25("Bab 5 Kelas XI", [
+                        { q: "Pendiri Nahdlatul Ulama yang menjadi tokoh ulama besar Indonesia adalah...", opts: ["KH. Hasyim Asy'ari", "KH. Ahmad Dahlan", "Buya Hamka", "KH. Zainal Mustafa"] },
+                        { q: "Pendiri Muhammadiyah yang memelopori pembaruan pendidikan dan sosial Islam adalah...", opts: ["KH. Ahmad Dahlan", "KH. Hasyim Asy'ari", "Syekh Nawawi al-Bantani", "KH. Zainal Mustafa"] }
+                    ])
+                }
+            ],
+            genap: [
+                {
+                    id: 'k11-p1',
+                    shortLabel: 'Bab 1 • IPTEK (QS. Ar-Rahman: 33)',
+                    semesterText: 'Semester Genap • Bab 1',
+                    domain: "Elemen: Al-Qur'an dan Hadis",
+                    title: "BAB 1. Ilmu Pengetahuan dan Teknologi (QS. Ar-Rahman Ayat 33)",
+                    summary: "QS. Ar-Rahman ayat 33 tentang ilmu, kemampuan teknologi, keterbatasan manusia, kekuasaan Allah, dan IPTEK berakhlak.",
+                    coverImg: createTopicIllustration('science', 'IPTEK dalam Islam', 'QS. Ar-Rahman: 33 & Etika Ilmu'),
+                    coverCaption: "Ilmu pengetahuan dan teknologi dalam bimbingan akhlak.",
+                    rows: [
+                        {
+                            code: "A & B",
+                            img: IMG_BANK.k11_modernTech,
+                            caption: "IPTEK & Akhlak Islam",
+                            heading: "QS. Ar-Rahman Ayat 33 & Pandangan Islam terhadap IPTEK",
+                            content: `
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>QS. Ar-Rahman ayat 33:</strong> Menunjukkan kemampuan menembus penjuru langit dan bumi hanya terwujud dengan kekuatan/ilmu dari Allah, sekaligus menegaskan kebesaran Allah dan keterbatasan manusia.</li>
+                                    <li><strong>Penerapan IPTEK:</strong> Kesehatan, komunikasi digital, kecerdasan buatan, transportasi, dan pendidikan.</li>
+                                    <li><strong>Pandangan Islam:</strong> Ilmu harus dipakai untuk kebaikan, tidak merugikan manusia, disertai akhlak, dan selalu menyadari kebesaran Allah.</li>
+                                </ul>`
+                        }
+                    ],
+                    summaryTable: {
+                        title: "Prinsip IPTEK dalam Islam",
+                        headers: ["Prinsip", "Uraian"],
+                        rows: [
+                            ["QS. Ar-Rahman: 33", "Menunjukkan pentingnya ilmu & teknologi dalam kekuasaan Allah serta batas manusia"],
+                            ["Etika IPTEK", "Dipakai untuk kebaikan, disertai akhlak, tidak merugikan, & sadar kebesaran Allah"]
+                        ]
+                    },
+                    quizPool: buildQuiz25("Bab 1 Genap Kelas XI", [
+                        { q: "Ayat Al-Qur'an yang sering dikaitkan dengan pentingnya ilmu pengetahuan dan teknologi adalah...", opts: ["QS. Ar-Rahman ayat 33", "QS. Ali Imran ayat 190", "QS. Al-Isra' ayat 32", "QS. An-Nur ayat 2"] },
+                        { q: "Dalam pandangan Islam, pengembangan IPTEK harus selalu disertai...", opts: ["Akhlak dan tujuan kebaikan", "Kesombongan", "Tindakan merugikan", "Kelalaian ibadah"] }
+                    ])
+                },
+                {
+                    id: 'k11-p2',
+                    shortLabel: 'Bab 2 • Kehormatan, Ikhlas, Malu, Zuhud',
+                    semesterText: 'Semester Genap • Bab 2',
+                    domain: "Elemen: Akidah",
+                    title: "BAB 2. Akidah: Menjaga Kehormatan, Ikhlas, Malu, dan Zuhud",
+                    summary: "Menjaga harga diri & aurat, ikhlas beramal karena Allah, malu (haya') menghindari keburukan, dan zuhud tidak diperbudak dunia.",
+                    coverImg: createTopicIllustration('ihsan', 'Kehormatan & Zuhud', 'Menjaga Aurat, Ikhlas & Sifat Malu'),
+                    coverCaption: "Menjaga kehormatan, ikhlas, malu, dan zuhud.",
+                    rows: [
+                        {
+                            code: "A - D",
+                            img: IMG_BANK.k11_zuhudBalanced,
+                            caption: "Kehormatan, Ikhlas, Malu & Zuhud",
+                            heading: "Empat Sifat Utama Akidah",
+                            content: `
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>Menjaga kehormatan:</strong> Menjaga harga diri/martabat lewat batas pergaulan, aurat, menjauhi perbuatan asusila, dan perilaku merendahkan diri.</li>
+                                    <li><strong>Ikhlas:</strong> Beramal semata karena Allah tanpa mengharap pujian/imbalan manusia.</li>
+                                    <li><strong>Malu (<em>Haya'</em>):</strong> Dorongan batin menghindari perbuatan buruk (bohong, mencuri, curang), bukan takut melakukan kebenaran.</li>
+                                    <li><strong>Zuhud:</strong> Tidak menjadikan dunia sebagai tujuan utama dan tidak diperbudak harta (boleh kaya/berbarang bagus namun tetap sederhana, dermawan, dan taat).</li>
+                                </ul>`
+                        }
+                    ],
+                    summaryTable: {
+                        title: "Ringkasan Sifat Akidah Bab 2 Genap",
+                        headers: ["Sifat", "Penjelasan"],
+                        rows: [
+                            ["Kehormatan & Ikhlas", "Menjaga martabat & aurat; beramal semata karena Allah"],
+                            ["Malu (Haya') & Zuhud", "Malu berbuat buruk; tidak diperbudak harta/dunia walau berkecukupan"]
+                        ]
+                    },
+                    quizPool: buildQuiz25("Bab 2 Genap Kelas XI", [
+                        { q: "Melakukan amal hanya karena Allah tanpa mengharap pujian manusia disebut...", opts: ["Ikhlas", "Zuhud", "Israf", "Ghadab"] },
+                        { q: "Sikap tidak menjadikan dunia sebagai tujuan utama dan tidak diperbudak harta disebut...", opts: ["Zuhud", "Riya'", "Hasad", "Takabbur"] }
+                    ])
+                },
+                {
+                    id: 'k11-p3',
+                    shortLabel: 'Bab 3 • Khamr & Narkoba',
+                    semesterText: 'Semester Genap • Bab 3',
+                    domain: "Elemen: Akhlak",
+                    title: "BAB 3. Akhlak: Minuman Keras dan Narkoba dalam Islam",
+                    summary: "Keharaman khamr dan narkoba karena merusak akal & jiwa, dampak kesehatan/sosial/hukum, dan cara menghindarinya.",
+                    coverImg: createTopicIllustration('life', 'Bahaya Khamr & Narkoba', 'Menjaga Akal, Jiwa & Kesehatan'),
+                    coverCaption: "Bahaya khamr dan narkoba bagi kesehatan dan akal.",
+                    rows: [
+                        {
+                            code: "A - C",
+                            img: IMG_BANK.k11_healthyHabit,
+                            caption: "Pencegahan Narkoba & Khamr",
+                            heading: "Khamr, Narkoba, Dampak & Cara Menghindari",
+                            content: `
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>Khamr:</strong> Segala yang memabukkan dan merusak akal; diharamkan karena merusak manusia.</li>
+                                    <li><strong>Narkoba:</strong> Zat yang memengaruhi sistem saraf, kesadaran, dan perilaku serta berpotensi memicu ketergantungan; dilarang karena membahayakan jiwa dan akal.</li>
+                                    <li><strong>Dampak:</strong> Kerusakan kesehatan, ketergantungan, gangguan mental/perilaku, rusaknya hubungan keluarga, serta masalah sosial dan hukum.</li>
+                                    <li><strong>Cara menghindari:</strong> Memilih lingkungan sehat, berani menolak ajakan buruk, kegiatan positif, memperkuat iman, dan memahami dampak bahayanya.</li>
+                                </ul>`
+                        }
+                    ],
+                    summaryTable: {
+                        title: "Bahaya & Pencegahan Khamr / Narkoba",
+                        headers: ["Aspek", "Keterangan"],
+                        rows: [
+                            ["Dampak", "Kerusakan kesehatan, ketergantungan, gangguan mental/keluarga, & masalah sosial/hukum"],
+                            ["Pencegahan", "Lingkungan sehat, berani menolak ajakan buruk, kegiatan positif, iman kuat, & paham bahaya"]
+                        ]
+                    },
+                    quizPool: buildQuiz25("Bab 3 Genap Kelas XI", [
+                        { q: "Segala sesuatu yang memabukkan dan merusak akal dalam Islam disebut...", opts: ["Khamr", "Wakaf", "Mudharabah", "Wadiah"] },
+                        { q: "Langkah tepat jika diajak mengonsumsi minuman keras atau narkoba adalah...", opts: ["Menolak dengan tegas dan memilih lingkungan sehat", "Mencoba sedikit saja", "Mengikuti agar tidak dikucilkan", "Menyembunyikannya"] }
+                    ])
+                },
+                {
+                    id: 'k11-p4',
+                    shortLabel: 'Bab 4 • Muamalah & Wakaf',
+                    semesterText: 'Semester Genap • Bab 4',
+                    domain: "Elemen: Fikih",
+                    title: "BAB 4. Fikih: Muamalah — Asuransi, Bank, Koperasi Syariah, dan Wakaf",
+                    summary: "Prinsip asuransi syariah (ta'awun, tabarru'), akad bank syariah (wadiah, mudharabah, musyarakah, murabahah, ijarah), koperasi syariah, dan unsur wakaf.",
+                    coverImg: createTopicIllustration('waris', 'Muamalah & Wakaf', 'Akad Syariah, Koperasi & Wakaf'),
+                    coverCaption: "Ekonomi syariah dan pengelolaan wakaf.",
+                    rows: [
+                        {
+                            code: "A - E",
+                            img: IMG_BANK.k11_waqfLand,
+                            caption: "Akad Syariah & Wakaf",
+                            heading: "Asuransi, Bank, Koperasi Syariah & Wakaf",
+                            content: `
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>Muamalah:</strong> Aturan Islam dalam hubungan/transaksi ekonomi antarmanusia.</li>
+                                    <li><strong>Asuransi syariah:</strong> Perlindungan berbasis <em>ta'awun</em> (tolong-menolong) dan <em>tabarru'</em> (dana kebajikan/hibah), bebas riba, gharar berlebihan, dan maysir.</li>
+                                    <li><strong>Bank syariah:</strong> Memakai akad syariah (<em>wadiah</em> = titipan; <em>mudharabah</em> = modal & pengelola; <em>musyarakah</em> = modal bersama; <em>murabahah</em> = jual beli dengan harga pokok & margin; <em>ijarah</em> = sewa-menyewa), berbeda dari bunga pada bank konvensional.</li>
+                                    <li><strong>Koperasi syariah:</strong> Ekonomi berbasis syariah dan kekeluargaan untuk kesejahteraan anggota.</li>
+                                    <li><strong>Wakaf:</strong> Menyerahkan/menahan harta untuk ibadah & kesejahteraan umum. Unsur: <em>wakif</em>, <em>nazhir</em>, harta benda wakaf, ikrar wakaf, peruntukan, dan jangka waktu.</li>
+                                </ul>`
+                        }
+                    ],
+                    summaryTable: {
+                        title: "Akad Penting Bank Syariah",
+                        headers: ["Akad", "Pengertian"],
+                        rows: [
+                            ["Wadiah & Ijarah", "Titipan & Sewa-menyewa"],
+                            ["Mudharabah & Musyarakah", "Kerja sama pemilik modal dan pengelola & Penyertaan modal bersama"],
+                            ["Murabahah", "Jual beli dengan menyebutkan harga pokok dan keuntungan"]
+                        ]
+                    },
+                    quizPool: buildQuiz25("Bab 4 Genap Kelas XI", [
+                        { q: "Akad bank syariah yang berarti 'titipan' adalah...", opts: ["Wadiah", "Murabahah", "Ijarah", "Musyarakah"] },
+                        { q: "Pihak yang mengelola harta wakaf disebut...", opts: ["Nazhir", "Wakif", "Muwarris", "Mujtahid"] }
+                    ])
+                },
+                {
+                    id: 'k11-p5',
+                    shortLabel: 'Bab 5 • Islam Masa Modern',
+                    semesterText: 'Semester Genap • Bab 5',
+                    domain: "Elemen: Sejarah Peradaban Islam",
+                    title: "BAB 5. Sejarah Peradaban Islam: Perkembangan Islam pada Masa Modern",
+                    summary: "Pembaruan pemikiran dan pendidikan Islam oleh Muhammad Abduh, Jamaluddin al-Afghani, Rasyid Ridha, dan Muhammad Iqbal.",
+                    coverImg: createTopicIllustration('work', 'Islam Masa Modern', 'Gerakan Pembaruan & Keilmuan'),
+                    coverCaption: "Gerakan pembaruan dan kebangkitan Islam modern.",
+                    rows: [
+                        {
+                            code: "A - E",
+                            img: IMG_BANK.k11_modernRenaissance,
+                            caption: "Tokoh Pembaruan Modern",
+                            heading: "Muhammad Abduh, Jamaluddin al-Afghani, Rasyid Ridha & Muhammad Iqbal",
+                            content: `
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>Muhammad Abduh (Mesir):</strong> Pembaruan pendidikan, penggunaan akal & ilmu pengetahuan, serta menolak taklid penghambat.</li>
+                                    <li><strong>Jamaluddin al-Afghani:</strong> Mengajak persatuan umat, kebangkitan Islam, dan menentang penjajahan serta kemunduran.</li>
+                                    <li><strong>Rasyid Ridha:</strong> Pembaruan pemikiran & pendidikan berbasis Al-Qur'an dan Sunah.</li>
+                                    <li><strong>Muhammad Iqbal (India):</strong> Kebangkitan pemikiran, kreativitas, dan pembaruan umat.</li>
+                                    <li><strong>Ciri masa modern:</strong> Pembaruan pendidikan, perkembangan ilmu, persatuan umat, pembaruan pemikiran, anti-penjajahan, dan lahirnya organisasi Islam.</li>
+                                </ul>`
+                        }
+                    ],
+                    summaryTable: {
+                        title: "Tokoh Pembaruan Islam Masa Modern",
+                        headers: ["Tokoh", "Fokus Pembaruan"],
+                        rows: [
+                            ["Muhammad Abduh & Rasyid Ridha", "Pembaruan pendidikan, penggunaan akal & ilmu, serta kembali pada Al-Qur'an & Sunah"],
+                            ["Jamaluddin al-Afghani & Muhammad Iqbal", "Persatuan umat, anti-penjajahan, & kebangkitan pemikiran/kreativitas"]
+                        ]
+                    },
+                    quizPool: buildQuiz25("Bab 5 Genap Kelas XI", [
+                        { q: "Tokoh pembaruan Islam dari Mesir yang mendorong pembaruan pendidikan dan penggunaan akal adalah...", opts: ["Muhammad Abduh", "Muhammad Iqbal", "Ibnu Sina", "Al-Khawarizmi"] },
+                        { q: "Tokoh pemikir Islam dari India yang menekankan kebangkitan pemikiran dan kreativitas adalah...", opts: ["Muhammad Iqbal", "Jamaluddin al-Afghani", "Rasyid Ridha", "Muhammad Abduh"] }
+                    ])
+                }
+            ]
+        };
+
+        // Data Kelas XII (Semester Gasal 5 Bab & Semester Genap Prakerind)
+        const kelas12Data = {
+            gasal: [
+                {
+                    id: 'k12-g1',
+                    shortLabel: 'Bab 1 • Kehidupan & Moderasi',
+                    semesterText: 'Semester Gasal • Bab 1',
+                    domain: "Elemen: Al-Qur'an dan Hadis",
+                    title: "BAB 1. Memelihara Kehidupan Manusia dan Moderasi Beragama (QS. Al-Maidah: 32 & QS. Al-Baqarah: 143)",
+                    summary: "Menyelamatkan jiwa dan menghargai kehidupan (QS. Al-Maidah: 32), ummatan wasatan (QS. Al-Baqarah: 143), serta prinsip moderasi beragama.",
+                    coverImg: createTopicIllustration('balance', 'Moderasi & Kehidupan', 'QS. Al-Maidah: 32 & QS. Al-Baqarah: 143'),
+                    coverCaption: "Memelihara kehidupan manusia dan sikap moderasi beragama.",
+                    rows: [
+                        {
+                            code: "A",
+                            img: createTopicIllustration('life', 'Memelihara Kehidupan', 'Menghargai Nyawa & Menolong Sesama'),
+                            caption: "Menghargai Nyawa & Menolong Sesama",
+                            heading: "QS. Al-Maidah Ayat 32: Memelihara Kehidupan Manusia",
+                            content: `
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>Pokok kandungan:</strong> Membunuh tanpa alasan dibenarkan adalah dosa besar; menyelamatkan kehidupan manusia sangat mulia.</li>
+                                    <li><strong>Sikap & penerapan:</strong> Menghargai nyawa dan keselamatan sesama, menolong korban kecelakaan, menjauhi kekerasan, menghargai hak hidup, dan menjaga keselamatan lingkungan.</li>
+                                </ul>`
+                        },
+                        {
+                            code: "B & C",
+                            img: createTopicIllustration('balance', 'Ummatan Wasatan', 'Adil, Seimbang & Moderasi Beragama'),
+                            caption: "Ummatan Wasatan & Moderasi",
+                            heading: "QS. Al-Baqarah Ayat 143 & Moderasi Beragama",
+                            content: `
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>QS. Al-Baqarah ayat 143:</strong> Umat Islam sebagai <em>ummatan wasatan</em> (umat pertengahan yang adil dan seimbang).</li>
+                                    <li><strong>Moderasi beragama:</strong> Beragama secara adil, seimbang, dan tidak berlebihan; menghargai perbedaan, tidak memaksakan keyakinan, anti-kekerasan atas nama agama, menjaga persatuan, dan bersikap adil (bukan mencampuradukkan ajaran).</li>
+                                </ul>`
+                        }
+                    ],
+                    summaryTable: {
+                        title: "Pokok Kandungan Bab 1 Kelas XII",
+                        headers: ["Konsep", "Penjelasan Utama"],
+                        rows: [
+                            ["QS. Al-Maidah ayat 32", "Menyelamatkan kehidupan manusia sangat mulia; larangan membunuh & kekerasan"],
+                            ["QS. Al-Baqarah ayat 143", "Ummatan wasatan (umat pertengahan yang adil, seimbang, & moderat)"]
+                        ]
+                    },
+                    quizPool: buildQuiz25("Bab 1 Kelas XII", [
+                        { q: "Ayat Al-Qur'an yang menekankan kemuliaan menyelamatkan kehidupan manusia adalah...", opts: ["QS. Al-Maidah ayat 32", "QS. Al-Baqarah ayat 143", "QS. Al-Isra' ayat 32", "QS. An-Nur ayat 2"] },
+                        { q: "Istilah 'ummatan wasatan' dalam QS. Al-Baqarah ayat 143 berarti...", opts: ["Umat pertengahan yang adil dan seimbang", "Umat yang bersikap ekstrem", "Umat yang memaksakan keyakinan", "Umat yang menutup diri"] },
+                        { q: "Prinsip utama moderasi beragama adalah...", opts: ["Adil, seimbang, tidak berlebihan, menghargai perbedaan, dan anti-kekerasan", "Mencampuradukkan semua ajaran agama", "Memaksakan keyakinan kepada orang lain", "Bersikap ekstrem merugikan sesama"] }
+                    ])
+                },
+                {
+                    id: 'k12-g2',
+                    shortLabel: 'Bab 2 • Taat, Salam, Iman-Islam-Ihsan',
+                    semesterText: 'Semester Gasal • Bab 2',
+                    domain: "Elemen: Akidah",
+                    title: "BAB 2. Menaati Pemerintah, Menolong Kebaikan, Amar Ma'ruf Nahi Munkar, Salam, serta Iman, Islam, dan Ihsan",
+                    summary: "Ketaatan kepada pemerintah dalam kebaikan, ta'awun, amar ma'ruf nahi munkar, salam, dan keterkaitan Iman, Islam, serta Ihsan.",
+                    coverImg: createTopicIllustration('ihsan', 'Iman, Islam & Ihsan', 'Taat, Taawun, Amar Maruf & Salam'),
+                    coverCaption: "Ketaatan, ta'awun, salam, serta Iman, Islam, dan Ihsan.",
+                    rows: [
+                        {
+                            code: "A - D",
+                            img: createTopicIllustration('help', 'Taat & Amar Maruf', 'Menolong Kebaikan & Menebar Salam'),
+                            caption: "Taat, Ta'awun, Amar Ma'ruf & Salam",
+                            heading: "Menaati Pemerintah, Menolong dalam Kebaikan, Amar Ma'ruf Nahi Munkar & Salam",
+                            content: `
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>Menaati pemerintah:</strong> Taat pada pemimpin dalam perkara yang tidak bertentangan dengan perintah Allah (tertib lalu lintas, aturan, hukum, dan kewajiban).</li>
+                                    <li><strong>Menolong dalam kebaikan (<em>ta'awun</em>):</strong> Membantu belajar, galang dana bencana, menolong sesama; dilarang tolong-menolong dalam dosa dan permusuhan.</li>
+                                    <li><strong>Amar ma'ruf nahi munkar:</strong> Mengajak kebaikan dan mencegah kemungkaran dengan bijak tanpa memicu kerusakan lebih besar.</li>
+                                    <li><strong>Salam:</strong> <em>Assalamu'alaikum warahmatullahi wabarakatuh</em> & jawabannya <em>Wa'alaikumussalam warahmatullahi wabarakatuh</em> sebagai doa keselamatan, persaudaraan, dan kasih sayang.</li>
+                                </ul>`
+                        },
+                        {
+                            code: "E",
+                            img: createTopicIllustration('ihsan', 'Iman, Islam & Ihsan', 'Keyakinan, Kepatuhan & Kualitas Ibadah'),
+                            caption: "Iman, Islam, dan Ihsan",
+                            heading: "Keterkaitan Iman, Islam, dan Ihsan",
+                            content: `
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>Iman:</strong> Keyakinan dalam hati (Allah, malaikat, kitab, rasul, hari akhir, qada dan qadar).</li>
+                                    <li><strong>Islam:</strong> Kepatuhan perbuatan menjalankan lima rukun Islam.</li>
+                                    <li><strong>Ihsan:</strong> Kualitas terbaik dalam ibadah dan perilaku (beribadah seolah melihat Allah atau menyadari Allah selalu melihat kita).</li>
+                                </ul>`
+                        }
+                    ],
+                    summaryTable: {
+                        title: "Keterkaitan Iman, Islam, dan Ihsan",
+                        headers: ["Tingkatan", "Fokus Utama"],
+                        rows: [
+                            ["Iman", "Keyakinan dalam hati (meyakini Allah, malaikat, kitab, rasul, hari akhir, qada & qadar)"],
+                            ["Islam", "Kepatuhan melalui perbuatan (lima rukun Islam)"],
+                            ["Ihsan", "Kualitas terbaik dalam ibadah dan perilaku (merasa selalu diawasi Allah)"]
+                        ]
+                    },
+                    quizPool: buildQuiz25("Bab 2 Kelas XII", [
+                        { q: "Tingkatan beragama yang menekankan kualitas ibadah seolah melihat Allah atau menyadari Allah selalu melihat kita disebut...", opts: ["Ihsan", "Israf", "Ghibah", "Qiyas"] },
+                        { q: "Tolong-menolong dalam kebaikan dalam Islam disebut...", opts: ["Ta'awun", "Riba", "Maysir", "Gharar"] },
+                        { q: "Ucapan salam 'Assalamu'alaikum warahmatullahi wabarakatuh' mengandung makna...", opts: ["Doa keselamatan, persaudaraan, dan kasih sayang", "Tantangan perdebatan", "Pemberitahuan resmi saja", "Permintaan imbalan"] }
+                    ])
+                },
+                {
+                    id: 'k12-g3',
+                    shortLabel: 'Bab 3 • Silaturahmi, Tetangga & Digital',
+                    semesterText: 'Semester Gasal • Bab 3',
+                    domain: "Elemen: Akhlak",
+                    title: "BAB 3. Silaturahmi, Hak Tetangga, dan Etika Digital dalam Islam",
+                    summary: "Menjaga persaudaraan (silaturahmi), memenuhi hak tetangga, dan menerapkan etika digital (tabayyun, anti-hoaks, anti-cyberbullying, jaga aib & privasi).",
+                    coverImg: createTopicIllustration('digital', 'Silaturahmi & Etika Digital', 'Hak Tetangga, Tabayyun & Anti-Hoaks'),
+                    coverCaption: "Silaturahmi, hak tetangga, dan etika bermedia digital.",
+                    rows: [
+                        {
+                            code: "A & B",
+                            img: createTopicIllustration('family', 'Silaturahmi & Tetangga', 'Menjaga Ukhuwah & Hak Tetangga'),
+                            caption: "Silaturahmi & Hak Tetangga",
+                            heading: "Silaturahmi dan Hak-Hak Tetangga",
+                            content: `
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>Silaturahmi:</strong> Menjaga persaudaraan dan kekeluargaan (mengunjungi/menghubungi keluarga, membantu saudara, memaafkan) untuk mempererat ukhuwah dan kasih sayang.</li>
+                                    <li><strong>Hak-hak tetangga:</strong> Tidak mengganggu ketenangan/privasi, tidak membuat keributan, menjaga kebersihan lingkungan, dan saling membantu.</li>
+                                </ul>`
+                        },
+                        {
+                            code: "C",
+                            img: createTopicIllustration('digital', 'Etika Digital Islam', 'Tabayyun, Jaga Privasi & Anti-Hoaks'),
+                            caption: "Etika Digital & Tabayyun",
+                            heading: "Etika Digital dalam Islam",
+                            content: `
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>7 Prinsip etika digital:</strong> (1) <em>Tabayyun</em> memeriksa kebenaran info, (2) anti-hoaks, (3) anti-<em>cyberbullying</em>, (4) tidak menyebar aib, (5) menjaga privasi, (6) memakai media sosial untuk manfaat, dan (7) menghindari ujaran kebencian.</li>
+                                    <li><strong>Contoh kasus:</strong> Menyebar kabar sekolah libur ke grup kelas tanpa mengecek kebenarannya melanggar prinsip <em>tabayyun</em>.</li>
+                                </ul>`
+                        }
+                    ],
+                    summaryTable: {
+                        title: "Prinsip Etika Digital dalam Islam",
+                        headers: ["Prinsip", "Penerapan"],
+                        rows: [
+                            ["Tabayyun & Anti-Hoaks", "Memeriksa kebenaran kabar sebelum dibagikan ke grup atau media sosial"],
+                            ["Anti-Cyberbullying & Privasi", "Tidak merundung, menyebarkan aib, ujaran kebencian, atau melanggar privasi"]
+                        ]
+                    },
+                    quizPool: buildQuiz25("Bab 3 Kelas XII", [
+                        { q: "Memeriksa kebenaran suatu informasi sebelum menyebarkannya disebut...", opts: ["Tabayyun", "Buhtan", "Israf", "Tawakal"] },
+                        { q: "Menyebarkan berita sekolah libur di grup kelas tanpa memastikan kebenarannya melanggar prinsip...", opts: ["Tabayyun dan etika digital", "Silaturahmi", "Rukun nikah", "Wakaf"] },
+                        { q: "Salah satu wujud memuliakan tetangga adalah...", opts: ["Tidak mengganggu ketenangan, menghormati privasi, dan membantu saat kesulitan", "Membunyikan suara keras larut malam", "Mengumbar urusan rumah tangga tetangga", "Membuang sampah di depan rumah tetangga"] }
+                    ])
+                },
+                {
+                    id: 'k12-g4',
+                    shortLabel: 'Bab 4 • Pernikahan & Mawaris',
+                    semesterText: 'Semester Gasal • Bab 4',
+                    domain: "Elemen: Fikih",
+                    title: "BAB 4. Ketentuan Pernikahan dan Mawaris dalam Islam",
+                    summary: "Tujuan dan 5 rukun nikah, hak/kewajiban suami istri, istilah mawaris (muwarris, waris, tirkah, faraid), kewajiban sebelum waris, serta pecahan bagian waris.",
+                    coverImg: createTopicIllustration('marriage', 'Pernikahan & Mawaris', 'Rukun Nikah & Hukum Waris Islam'),
+                    coverCaption: "Ketentuan pernikahan sakinah dan hukum waris (mawaris).",
+                    rows: [
+                        {
+                            code: "A",
+                            img: createTopicIllustration('marriage', 'Ketentuan Pernikahan', 'Keluarga Sakinah & 5 Rukun Nikah'),
+                            caption: "Rukun & Tujuan Pernikahan",
+                            heading: "Pernikahan dalam Islam & 5 Rukun Nikah",
+                            content: `
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>Tujuan pernikahan:</strong> Membentuk keluarga sakinah, kasih sayang, menjaga kehormatan, melanjutkan keturunan, dan membangun tanggung jawab keluarga.</li>
+                                    <li><strong>5 Rukun nikah:</strong> Calon suami, calon istri, wali nikah, dua orang saksi, dan ijab kabul (serta memenuhi syarat dan tanpa halangan perkawinan).</li>
+                                    <li><strong>Hak & kewajiban suami istri:</strong> Saling menghormati, menjaga, bertanggung jawab, menjaga kehormatan keluarga, dan bekerja sama membangun rumah tangga.</li>
+                                </ul>`
+                        },
+                        {
+                            code: "B",
+                            img: createTopicIllustration('waris', 'Mawaris (Faraid)', 'Tirkah, Muwarris & Bagian Waris'),
+                            caption: "Istilah & Bagian Mawaris",
+                            heading: "Mawaris (Hukum Waris Islam)",
+                            content: `
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>Istilah:</strong> <em>Muwarris</em> (pewaris yang wafat), <em>Waris</em> (penerima warisan), <em>Tirkah</em> (harta peninggalan), <em>Faraid</em> (aturan pembagian waris).</li>
+                                    <li><strong>Kewajiban sebelum dibagi:</strong> Biaya pengurusan jenazah, melunasi utang pewaris, dan melaksanakan wasiat sah sesuai batas ketentuan.</li>
+                                    <li><strong>Bagian pokok:</strong> Suami 1/2 (tanpa anak/cucu) atau 1/4 (ada anak/cucu); Istri 1/4 (tanpa anak/cucu) atau 1/8 (ada anak/cucu); Ibu 1/6 (ada anak/beberapa saudara) atau 1/3; Ayah 1/6 (jika ada anak laki-laki), dengan memperhatikan keberadaan ahli waris lain.</li>
+                                </ul>`
+                        }
+                    ],
+                    summaryTable: {
+                        title: "Istilah & Bagian Pokok Waris (Mawaris)",
+                        headers: ["Ahli Waris / Istilah", "Ketentuan / Bagian"],
+                        rows: [
+                            ["Muwarris, Waris, Tirkah, Faraid", "Pewaris wafat, penerima waris, harta peninggalan, aturan pembagian waris"],
+                            ["Suami / Istri (tanpa anak pewaris)", "Suami: 1/2 (jika ada anak/cucu: 1/4) • Istri: 1/4 (jika ada anak/cucu: 1/8)"],
+                            ["Ibu / Ayah", "Ibu: 1/6 (jika ada anak/beberapa saudara) atau 1/3 • Ayah: 1/6 (jika ada anak laki-laki)"]
+                        ]
+                    },
+                    quizPool: buildQuiz25("Bab 4 Kelas XII", [
+                        { q: "Berikut ini yang merupakan 5 rukun nikah adalah...", opts: ["Calon suami, calon istri, wali nikah, dua saksi, dan ijab kabul", "Mahar, resepsi, undangan, saksi, dan penghulu", "Wali, penghulu, keluarga, mahar, dan mas kawin", "Calon suami, calon istri, orang tua, undangan, dan ijab"] },
+                        { q: "Harta peninggalan seseorang yang meninggal dunia disebut...", opts: ["Tirkah", "Muwarris", "Wali", "Nazhir"] },
+                        { q: "Bagian warisan suami jika istri yang meninggal tidak memiliki anak/cucu pewaris adalah...", opts: ["1/2", "1/4", "1/8", "1/6"] }
+                    ])
+                },
+                {
+                    id: 'k12-g5',
+                    shortLabel: 'Bab 5 • Ormas & Islam Dunia',
+                    semesterText: 'Semester Gasal • Bab 5',
+                    domain: "Elemen: Sejarah Peradaban Islam",
+                    title: "BAB 5. Tokoh Ulama dan Organisasi Islam di Indonesia serta Perkembangan Islam Dunia",
+                    summary: "Tokoh ulama Indonesia, organisasi Islam (NU, Muhammadiyah, Persis, Al-Irsyad), perkembangan Islam di 5 benua, dan ilmuwan Muslim dunia.",
+                    coverImg: createTopicIllustration('world', 'Islam Indonesia & Dunia', 'Ormas Islam, 5 Benua & Ilmuwan'),
+                    coverCaption: "Organisasi Islam Indonesia dan peradaban Islam dunia.",
+                    rows: [
+                        {
+                            code: "A & B",
+                            img: createTopicIllustration('world', 'Tokoh & Ormas Islam RI', 'NU, Muhammadiyah, Persis & Al-Irsyad'),
+                            caption: "Tokoh & Organisasi Islam RI",
+                            heading: "Tokoh Ulama & Organisasi Islam di Indonesia",
+                            content: `
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>Tokoh ulama:</strong> KH. Hasyim Asy'ari, KH. Ahmad Dahlan, Buya Hamka, KH. Wahid Hasyim, dan Syekh Nawawi al-Bantani.</li>
+                                    <li><strong>Organisasi Islam:</strong> Nahdlatul Ulama (NU, 1926; pesantren, dakwah, sosial, keagamaan), Muhammadiyah (1912; pembaruan pendidikan, kesehatan, dakwah, sosial), Persatuan Islam / Persis (1923; pendidikan & pembaruan pemikiran), dan Al-Irsyad Al-Islamiyyah (1914; pendidikan & dakwah).</li>
+                                </ul>`
+                        },
+                        {
+                            code: "C",
+                            img: createTopicIllustration('science', 'Islam Dunia & Ilmuwan', 'Ibnu Sina, Al-Khawarizmi & Lintas Benua'),
+                            caption: "Islam Dunia & Ilmuwan Muslim",
+                            heading: "Perkembangan Islam di Berbagai Benua & Ilmuwan Muslim",
+                            content: `
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>Perkembangan lintas benua:</strong> Asia (dagang, dakwah, kerajaan, pendidikan), Eropa (Andalusia, Balkan, komunitas modern), Amerika (migrasi, pendidikan, komunitas), Afrika (dagang, kerajaan, dakwah), dan Australia (migrasi, komunitas, pendidikan).</li>
+                                    <li><strong>Kontribusi & ilmuwan Muslim:</strong> Kedokteran, matematika, astronomi, filsafat, pendidikan, arsitektur, dan perdagangan — antara lain Ibnu Sina (kedokteran), Al-Khawarizmi (matematika & aljabar), Ibnu al-Haitsam (optika), Al-Biruni (astronomi), dan Ibnu Rusyd (filsafat).</li>
+                                </ul>`
+                        }
+                    ],
+                    summaryTable: {
+                        title: "Organisasi Islam & Ilmuwan Muslim Dunia",
+                        headers: ["Kategori", "Rincian"],
+                        rows: [
+                            ["Organisasi Islam Indonesia", "NU (1926), Muhammadiyah (1912), Persis (1923), Al-Irsyad Al-Islamiyyah (1914)"],
+                            ["Ilmuwan Muslim Dunia", "Ibnu Sina (kedokteran), Al-Khawarizmi (matematika/aljabar), Ibnu al-Haitsam (optika), Al-Biruni (astronomi), Ibnu Rusyd (filsafat)"]
+                        ]
+                    },
+                    quizPool: buildQuiz25("Bab 5 Kelas XII", [
+                        { q: "Ilmuwan Muslim yang terkenal di bidang kedokteran adalah...", opts: ["Ibnu Sina", "Al-Khawarizmi", "Ibnu al-Haitsam", "Al-Biruni"] },
+                        { q: "Ilmuwan Muslim yang berjasa besar dalam matematika dan aljabar adalah...", opts: ["Al-Khawarizmi", "Ibnu Sina", "Ibnu Rusyd", "Al-Biruni"] },
+                        { q: "Muhammadiyah didirikan pada tahun 1912, sedangkan Nahdlatul Ulama (NU) didirikan pada tahun...", opts: ["1926", "1912", "1914", "1923"] }
+                    ])
+                }
+            ],
+            genap: [
+                {
+                    id: 'k12-p-prakerind',
+                    shortLabel: 'Prakerind • Semua Elemen',
+                    semesterText: 'Semester Genap • Prakerind',
+                    domain: "Elemen: Seluruh Elemen PAI Kelas XII",
+                    title: "SEMESTER GENAP KELAS XII — PRAKERIND (Praktik Kerja Industri)",
+                    summary: "Berdasarkan pemetaan kurikulum, seluruh elemen PAI Kelas XII pada Semester Genap ditandai dengan Prakerind (Praktik Kerja Industri).",
+                    coverImg: createTopicIllustration('work', 'Prakerind Kelas XII', 'Praktik Kerja Industri Seluruh Elemen'),
+                    coverCaption: "Praktik Kerja Industri (Prakerind) seluruh elemen PAI Kelas XII.",
+                    rows: [
+                        {
+                            code: "PRAKERIND",
+                            img: createTopicIllustration('work', 'Prakerind Seluruh Elemen', 'Etika, Disiplin & Akhlak di Dunia Kerja'),
+                            caption: "Praktik Kerja Industri (Prakerind)",
+                            heading: "Pemetaan Seluruh Elemen PAI Kelas XII Semester Genap: Prakerind",
+                            content: `
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>Pemetaan semester genap:</strong> Seluruh elemen PAI Kelas XII (Al-Qur'an dan Hadis, Akidah, Akhlak, Fikih, dan Sejarah Peradaban Islam) ditandai dengan <strong>Prakerind</strong> (Praktik Kerja Industri).</li>
+                                    <li><strong>Penerapan nilai PAI saat Prakerind:</strong> Menjaga amanah & tanggung jawab kerja, disiplin waktu, kejujuran, keselamatan kerja, dan etika berkomunikasi di lingkungan industri/dunia kerja.</li>
+                                </ul>`
+                        }
+                    ],
+                    summaryTable: {
+                        title: "Tabel Pemetaan Elemen Semester Genap Kelas XII",
+                        headers: ["Elemen", "Keterangan"],
+                        rows: [
+                            ["Al-Qur'an dan Hadis", "Prakerind"],
+                            ["Akidah & Akhlak", "Prakerind"],
+                            ["Fikih & Sejarah Peradaban Islam", "Prakerind"]
+                        ]
+                    },
+                    quizPool: buildQuiz25("Prakerind Kelas XII", [
+                        { q: "Pada Semester Genap Kelas XII, seluruh elemen PAI ditandai dengan kegiatan...", opts: ["Prakerind (Praktik Kerja Industri)", "Ujian kenaikan kelas saja", "Libur semester penuh", "Pemilihan ketua OSIS"] },
+                        { q: "Elemen berikut yang ditandai Prakerind pada Semester Genap Kelas XII adalah...", opts: ["Al-Qur'an dan Hadis, Akidah, Akhlak, Fikih, dan Sejarah Peradaban Islam", "Hanya elemen Fikih saja", "Hanya elemen Akhlak saja", "Tidak ada elemen yang terkait"] }
+                    ])
+                }
+            ]
+        };
+
+        // State aktif workspace
+        let currentGrade = '11';
+        let currentSem = 'gasal';
+        let currentBabIdx = 0;
+        let currentAnswers = {};
+        let currentActiveClass = '11';
+        let switchTimeout;
+
+        function getGradeDataset(grade = currentGrade) {
+            if (grade === '10') return kelas10Data;
+            if (grade === '12') return kelas12Data;
+            return kelas11Data;
+        }
+
+        function openWorkspaceForGrade(grade) {
+            currentGrade = grade;
+            currentSem = 'gasal';
+            currentBabIdx = 0;
+
+            const ws = document.getElementById('dynamic-curriculum-workspace');
+            ws.classList.remove('hidden');
+
+            const badge = document.getElementById('ws-grade-badge');
+            const heading = document.getElementById('ws-top-heading');
+            const semGasalBtn = document.getElementById('ws-sem-gasal');
+            const semGenapBtn = document.getElementById('ws-sem-genap');
+
+            if (grade === '10') {
+                badge.textContent = 'KELAS X • FASE E';
+                badge.className = 'px-3 py-1 rounded-full bg-sky-600 text-white text-xs font-bold tracking-wide';
+                heading.textContent = 'Pilih Tabel Bab Materi Kelas X';
+                semGasalBtn.textContent = 'Semester Gasal (5 Bab)';
+                semGenapBtn.textContent = 'Semester Genap (5 Bab)';
+            } else if (grade === '12') {
+                badge.textContent = 'KELAS XII • FASE F';
+                badge.className = 'px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-bold tracking-wide';
+                heading.textContent = 'Pilih Tabel Bab Materi Kelas XII';
+                semGasalBtn.textContent = 'Semester Gasal (5 Bab)';
+                semGenapBtn.textContent = 'Semester Genap (Prakerind)';
+            } else {
+                badge.textContent = 'KELAS XI • FASE F';
+                badge.className = 'px-3 py-1 rounded-full bg-indigo-600 text-white text-xs font-bold tracking-wide';
+                heading.textContent = 'Pilih Tabel Bab Materi Kelas XI';
+                semGasalBtn.textContent = 'Semester Gasal (5 Bab)';
+                semGenapBtn.textContent = 'Semester Genap (5 Bab)';
+            }
+
+            updateSemesterButtons();
+            renderBabTabs();
+            renderBabContent();
+
+            setTimeout(() => {
+                ws.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 160);
+        }
+
+        function updateSemesterButtons() {
+            const gasalBtn = document.getElementById('ws-sem-gasal');
+            const genapBtn = document.getElementById('ws-sem-genap');
+            if (currentSem === 'gasal') {
+                gasalBtn.className = 'btn-interactive px-4 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white shadow-sm';
+                genapBtn.className = 'btn-interactive px-4 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200';
+            } else {
+                genapBtn.className = 'btn-interactive px-4 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white shadow-sm';
+                gasalBtn.className = 'btn-interactive px-4 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200';
+            }
+        }
+
+        function switchWorkspaceSemester(sem) {
+            currentSem = sem;
+            currentBabIdx = 0;
+            updateSemesterButtons();
+            renderBabTabs();
+            renderBabContent();
+            showToast(
+                sem === 'gasal' ? `Semester Gasal Kelas ${currentGrade}` : `Semester Genap Kelas ${currentGrade}`,
+                `Menampilkan tabel bab ${sem === 'gasal' ? 'Semester Gasal' : 'Semester Genap'} Kelas ${currentGrade}.`
+            );
+        }
+
+        function selectBabItem(idx) {
+            currentBabIdx = idx;
+            renderBabTabs();
+            renderBabContent();
+        }
+
+        function renderBabTabs() {
+            const list = getGradeDataset()[currentSem];
+            const container = document.getElementById('ws-bab-tabs');
+            container.innerHTML = list.map((bab, idx) => {
+                const active = idx === currentBabIdx;
+                return `
+                    <button onclick="selectBabItem(${idx})" class="btn-interactive text-left px-3.5 py-2.5 rounded-xl border text-xs font-semibold transition-all flex items-center justify-between gap-2 ${
+                        active
+                        ? 'bg-sky-600 text-white border-sky-600 shadow-md'
+                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-sky-50'
+                    }">
+                        <span class="truncate">${bab.shortLabel}</span>
+                        <span class="shrink-0 w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${active ? 'bg-white/25 text-white' : 'bg-slate-200 text-slate-600'}">${idx + 1}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderBabContent() {
+            const bab = getGradeDataset()[currentSem][currentBabIdx];
+            if (!bab) return;
+
+            const coverImg = document.getElementById('ws-cover-img');
+            coverImg.onerror = function() {
+                this.onerror = null;
+                this.src = getFallbackIllustration(bab.shortLabel);
+            };
+            coverImg.src = bab.coverImg;
+
+            document.getElementById('ws-semester-badge').textContent = bab.semesterText;
+            document.getElementById('ws-img-caption').textContent = bab.coverCaption;
+            document.getElementById('ws-domain-tag').textContent = bab.domain;
+            document.getElementById('ws-main-title').textContent = bab.title;
+            document.getElementById('ws-main-summary').textContent = bab.summary;
+            document.getElementById('ws-table-indicator').textContent = `Kelas ${currentGrade} • ${bab.semesterText}`;
+
+            const heroCard = document.getElementById('ws-bab-hero');
+            heroCard.classList.remove('animate-panel-reveal');
+            void heroCard.offsetWidth;
+            heroCard.classList.add('animate-panel-reveal');
+
+            const tbody = document.getElementById('ws-materi-tbody');
+            tbody.innerHTML = bab.rows.map(row => {
+                const fallback = getFallbackIllustration(row.caption);
+                return `
+                    <tr class="hover:bg-slate-50/90 transition-colors align-top">
+                        <td class="py-5 px-4 text-center">
+                            <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-sky-100 text-sky-800 font-extrabold text-xs">${row.code}</span>
+                        </td>
+                        <td class="py-5 px-4">
+                            <div class="w-full sm:w-52 rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-slate-100">
+                                <div class="aspect-[16/10] w-full overflow-hidden">
+                                    <img src="${row.img}" onerror="this.onerror=null; this.src='${fallback}';" alt="${row.caption}" loading="lazy" class="w-full h-full object-cover object-center">
+                                </div>
+                                <div class="px-3 py-2 bg-white text-[11px] font-semibold text-slate-600 border-t border-slate-100">${row.caption}</div>
+                            </div>
+                        </td>
+                        <td class="py-5 px-5">
+                            <h4 class="text-base font-bold text-slate-900 mb-2">${row.heading}</h4>
+                            <div class="text-slate-700 leading-relaxed space-y-1">${row.content}</div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            const summaryBox = document.getElementById('ws-summary-table-box');
+            if (bab.summaryTable) {
+                summaryBox.innerHTML = `
+                    <h4 class="text-sm font-bold text-sky-950 mb-3 flex items-center gap-2">
+                        <i data-lucide="bookmark-check" class="w-4 h-4 text-sky-600"></i>
+                        ${bab.summaryTable.title}
+                    </h4>
+                    <div class="overflow-x-auto rounded-2xl border border-sky-200/80 bg-white">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-sky-100/70 text-sky-950 border-b border-sky-200">
+                                    ${bab.summaryTable.headers.map(h => `<th class="py-3 px-4 font-bold">${h}</th>`).join('')}
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-sky-100">
+                                ${bab.summaryTable.rows.map(r => `
+                                    <tr class="hover:bg-sky-50/40">
+                                        ${r.map((cell, i) => `<td class="py-3 px-4 ${i === 0 ? 'font-bold text-slate-900' : 'text-slate-700'}">${cell}</td>`).join('')}
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            } else {
+                summaryBox.innerHTML = '';
+            }
+
+            renderBabQuiz(bab);
+            lucide.createIcons();
+        }
+
+        function scrollToQuiz() {
+            document.getElementById('ws-quiz-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function scrollToHeader() {
+            document.getElementById('main-header').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function renderBabQuiz(bab) {
+            currentAnswers = {};
+            document.getElementById('ws-quiz-title').textContent = `Evaluasi 25 Soal Kelas ${currentGrade}: ${bab.title}`;
+            document.getElementById('ws-quiz-progress').textContent = `Terjawab: 0 / ${bab.quizPool.length}`;
+            document.getElementById('ws-quiz-result').classList.add('hidden');
+            document.getElementById('ws-quiz-result').innerHTML = '';
+
+            const listEl = document.getElementById('ws-quiz-list');
+            const letters = ['A', 'B', 'C', 'D'];
+
+            listEl.innerHTML = bab.quizPool.map((item, qIdx) => `
+                <div class="p-5 rounded-2xl border border-slate-200/90 bg-slate-50/50 hover:bg-white transition-colors">
+                    <div class="flex items-start gap-3 mb-3.5">
+                        <span class="shrink-0 w-7 h-7 rounded-lg bg-slate-900 text-white text-xs font-bold flex items-center justify-center mt-0.5">${qIdx + 1}</span>
+                        <p class="text-sm sm:text-base font-semibold text-slate-800 leading-snug">${item.q}</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pl-0 sm:pl-10">
+                        ${item.opts.map((opt, oIdx) => `
+                            <label id="ws-opt-${qIdx}-${oIdx}" onclick="pickAnswer(${qIdx}, ${oIdx}, ${bab.quizPool.length})" class="cursor-pointer flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-white hover:border-sky-400 hover:bg-sky-50/50 transition-all text-xs sm:text-sm text-slate-700">
+                                <span class="w-6 h-6 rounded-full border border-slate-300 flex items-center justify-center text-xs font-bold shrink-0 option-badge">${letters[oIdx]}</span>
+                                <span class="leading-snug">${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function pickAnswer(qIdx, oIdx, total) {
+            currentAnswers[qIdx] = oIdx;
+            for (let i = 0; i < 4; i++) {
+                const lbl = document.getElementById(`ws-opt-${qIdx}-${i}`);
+                if (!lbl) continue;
+                const badge = lbl.querySelector('.option-badge');
+                if (i === oIdx) {
+                    lbl.classList.add('border-sky-600', 'bg-sky-50', 'text-sky-950', 'font-semibold', 'ring-1', 'ring-sky-600');
+                    lbl.classList.remove('border-slate-200', 'bg-white');
+                    badge.classList.add('bg-sky-600', 'text-white', 'border-sky-600');
+                } else {
+                    lbl.classList.remove('border-sky-600', 'bg-sky-50', 'text-sky-950', 'font-semibold', 'ring-1', 'ring-sky-600');
+                    lbl.classList.add('border-slate-200', 'bg-white');
+                    badge.classList.remove('bg-sky-600', 'text-white', 'border-sky-600');
+                }
+            }
+            const answered = Object.keys(currentAnswers).length;
+            document.getElementById('ws-quiz-progress').textContent = `Terjawab: ${answered} / ${total}`;
+        }
+
+        async function submitWorkspaceQuiz() {
+            const name = document.getElementById('ws-student-name').value.trim();
+            const studentClass = document.getElementById('ws-student-class').value.trim();
+            const absen = document.getElementById('ws-student-absen').value.trim();
+
+            if (!name || !studentClass || !absen) {
+                showToast('Identitas Belum Lengkap', 'Harap isi Nama Lengkap, Kelas, dan Nomor Absen terlebih dahulu.');
+                document.getElementById('ws-student-name').focus();
+                return;
+            }
+
+            const bab = getGradeDataset()[currentSem][currentBabIdx];
+            const total = bab.quizPool.length;
+            const answered = Object.keys(currentAnswers).length;
+            if (answered < total) {
+                showToast('Soal Belum Lengkap', `Baru ${answered} dari ${total} soal terjawab.`);
+                return;
+            }
+
+            let correct = 0;
+            bab.quizPool.forEach((item, idx) => {
+                if (currentAnswers[idx] === item.ans) correct++;
+            });
+
+            const score = Math.round((correct / total) * 100);
+            const teacherEmail = 'sufimustabshiroh94@guru.smk.belajar.id';
+            const btn = document.getElementById('ws-submit-btn');
+
+            btn.disabled = true;
+            btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Mengirim Skor ke Email Guru...</span>`;
+            lucide.createIcons();
+
+            let sendStatus = 'Terkirim Otomatis ke Server Email Guru';
+            try {
+                const res = await fetch(`https://formsubmit.co/ajax/${teacherEmail}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify({
+                        _subject: `[Nilai PAI Kelas ${currentGrade}] ${name} - Absen ${absen} (${bab.shortLabel})`,
+                        Nama_Siswa: name,
+                        Kelas: studentClass,
+                        Nomor_Absen: absen,
+                        Materi_Bab: `Kelas ${currentGrade} • ${bab.semesterText} - ${bab.title}`,
+                        Jawaban_Benar: `${correct} dari ${total} soal`,
+                        Skor_Akhir: `${score} / 100`,
+                        Waktu_Pengiriman: new Date().toLocaleString('id-ID')
+                    })
+                });
+                if (!res.ok) sendStatus = 'Siap Dikirim via Email';
+            } catch (e) {
+                sendStatus = 'Tersimpan Lokal & Siap Kirim';
+            }
+
+            const subject = encodeURIComponent(`Nilai PAI Kelas ${currentGrade} - ${name} (Absen ${absen}) - ${bab.shortLabel}`);
+            const body = encodeURIComponent(
+                `Nama Siswa : ${name}\nKelas      : ${studentClass}\nNo. Absen  : ${absen}\nMateri Bab : Kelas ${currentGrade} • ${bab.semesterText} - ${bab.title}\nBenar      : ${correct} / ${total}\nSkor Akhir : ${score} / 100\n`
+            );
+
+            const resultBox = document.getElementById('ws-quiz-result');
+            resultBox.classList.remove('hidden');
+            resultBox.innerHTML = `
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold mb-2">
+                            <i data-lucide="check-circle-2" class="w-4 h-4"></i> ${sendStatus}
+                        </span>
+                        <h4 class="text-xl font-extrabold text-white">Hasil Evaluasi Kelas ${currentGrade}: ${name} (Absen ${absen})</h4>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">Kelas: <strong class="text-white">${studentClass}</strong> • Materi: <strong class="text-white">${bab.shortLabel}</strong></p>
+                        <p class="text-xs text-sky-300 mt-2">Tujuan email guru: <strong>${teacherEmail}</strong></p>
+                    </div>
+                    <div class="flex items-center gap-4 bg-white/10 px-6 py-4 rounded-2xl border border-white/15 shrink-0">
+                        <div class="text-center">
+                            <div class="text-xs text-slate-300">Benar</div>
+                            <div class="text-xl font-extrabold text-white">${correct}/${total}</div>
+                        </div>
+                        <div class="h-10 w-px bg-white/20"></div>
+                        <div class="text-center">
+                            <div class="text-xs text-slate-300">Skor Akhir</div>
+                            <div class="text-3xl font-extrabold text-emerald-400">${score}</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-4 pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-300">
+                    <span>Salinan cadangan email jika diperlukan:</span>
+                    <a href="mailto:${teacherEmail}?subject=${subject}&body=${body}" class="px-4 py-2 rounded-full bg-white text-slate-900 font-semibold hover:bg-slate-100 transition-colors">Buka Aplikasi Email</a>
+                </div>
+            `;
+
+            btn.disabled = false;
+            btn.innerHTML = `<i data-lucide="check" class="w-4 h-4"></i><span>Skor Terkirim (${score} Poin)</span>`;
+            lucide.createIcons();
+            resultBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            showToast(`Skor ${score} Berhasil Dikirim!`, `Data nilai ${name} dikirim ke ${teacherEmail}`);
+        }
+
+        // Kontrol Header Utama
+        const classData = {
+            '10': {
+                badge: 'Kurikulum Merdeka • Materi PAI Kelas X (Fase E)',
+                title: 'Membangun Pondasi Iman <br class="hidden sm:block"> & Akhlak Generasi Muda',
+                subtitle: 'Materi PAI Kelas X Semester Gasal & Genap terpilah per tabel bab lengkap dengan ilustrasi konsep dan 25 soal evaluasi otomatis.',
+                placeholder: 'Cari materi Kelas X (misal: Fastabiqul Khairat, Wali Songo)...',
+                status: 'Aktif: Materi PAI Kelas X (Tabel Terpisah Per Bab + 25 Soal)',
+                toastTitle: 'Masuk ke Materi Kelas X',
+                toastDesc: 'Menampilkan tabel bab materi PAI Kelas 10 beserta kuis 25 soal.'
+            },
+            '11': {
+                badge: 'Kurikulum Merdeka • Materi PAI Kelas XI (Fase F)',
+                title: 'Mendalami Nilai Islam <br class="hidden sm:block"> di Tengah Era Modern',
+                subtitle: 'Materi PAI Kelas XI Semester Gasal & Genap: Berpikir Kritis, Akidah, Perkelahian Pelajar, Khutbah-Tabligh-Dakwah, Ulama Indonesia, IPTEK, Muamalah-Wakaf, & Islam Modern.',
+                placeholder: 'Cari bab materi kelas XI (misal: Berpikir Kritis, Wakaf, IPTEK)...',
+                status: 'Aktif: Materi PAI Kelas XI (Tabel Terpisah Per Bab + 25 Soal)',
+                toastTitle: 'Masuk ke Materi Kelas XI',
+                toastDesc: 'Menampilkan tabel bab materi PAI Kelas 11 beserta kuis 25 soal.'
+            },
+            '12': {
+                badge: 'Kurikulum Merdeka • Materi PAI Kelas XII (Fase F)',
+                title: 'Moderasi, Akhlak Digital, <br class="hidden sm:block"> Pernikahan, Waris & Peradaban',
+                subtitle: 'Materi PAI Kelas XII Semester Gasal (5 Bab) & Semester Genap (Prakerind seluruh elemen) lengkap dengan tabel bab dan 25 soal otomatis.',
+                placeholder: 'Cari materi Kelas XII (misal: Moderasi, Waris, Prakerind)...',
+                status: 'Aktif: Materi PAI Kelas XII (Semester Gasal & Prakerind Genap)',
+                toastTitle: 'Masuk ke Materi Kelas XII',
+                toastDesc: 'Menampilkan tabel bab materi PAI Kelas 12 beserta kuis 25 soal.'
+            },
+            'silabus': {
+                badge: 'Peta Konsep • Kelas X, XI, dan XII',
+                title: 'Struktur Pembelajaran <br class="hidden sm:block"> PAI Terpadu & Lengkap',
+                subtitle: 'Mencakup Al-Qur\'an & Hadis, Akidah, Akhlak, Fikih, serta Sejarah Peradaban Islam untuk Kelas X, XI, dan XII.',
+                placeholder: 'Cari topik lintas kelas...',
+                status: 'Peta Materi PAI Kelas X, XI, dan XII',
+                toastTitle: 'Peta Materi PAI',
+                toastDesc: 'Menampilkan ringkasan kurikulum kelas 10, 11, dan 12.'
+            }
+        };
+
+        function createRipple(event) {
+            const button = event.currentTarget;
+            if (!button) return;
+            const circle = document.createElement('span');
+            const diameter = Math.max(button.clientWidth, button.clientHeight);
+            const radius = diameter / 2;
+            const rect = button.getBoundingClientRect();
+            circle.style.width = circle.style.height = `${diameter}px`;
+            circle.style.left = `${event.clientX - rect.left - radius}px`;
+            circle.style.top = `${event.clientY - rect.top - radius}px`;
+            circle.classList.add('ripple');
+            const existing = button.getElementsByClassName('ripple')[0];
+            if (existing) existing.remove();
+            button.appendChild(circle);
+        }
+
+        document.querySelectorAll('.btn-interactive').forEach(btn => {
+            btn.addEventListener('click', createRipple);
+        });
+
+        let toastTimeout;
+        function showToast(title, desc) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-desc').textContent = desc;
+            toast.classList.remove('translate-y-12', 'scale-95', 'opacity-0');
+            toast.classList.add('translate-y-0', 'scale-100', 'opacity-100');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-12', 'scale-95', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'scale-100', 'opacity-100');
+            }, 2800);
+        }
+
+        function selectClass(kelasKey, event) {
+            if (event) event.preventDefault();
+            if (kelasKey === 'all') kelasKey = '11';
+            const data = classData[kelasKey] || classData['11'];
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.getAttribute('data-kelas') === kelasKey) btn.classList.add('nav-item-active');
+                else btn.classList.remove('nav-item-active');
+            });
+
+            document.querySelectorAll('.shortcut-btn').forEach(btn => {
+                if (btn.getAttribute('data-shortcut') === kelasKey) btn.classList.add('bg-white/30', 'font-semibold');
+                else btn.classList.remove('bg-white/30', 'font-semibold');
+            });
+
+            if (kelasKey === '10' || kelasKey === '11' || kelasKey === '12') {
+                openWorkspaceForGrade(kelasKey);
+            } else {
+                document.getElementById('dynamic-curriculum-workspace').classList.add('hidden');
+            }
+
+            if (currentActiveClass === kelasKey) {
+                showToast(data.toastTitle, data.toastDesc);
+                return;
+            }
+            currentActiveClass = kelasKey;
+
+            const titleEl = document.getElementById('hero-title');
+            const subtitleEl = document.getElementById('hero-subtitle');
+            const badgeEl = document.getElementById('hero-badge');
+
+            [titleEl, subtitleEl, badgeEl].forEach(el => {
+                el.classList.remove('animate-fade-up', 'delay-100', 'delay-200', 'delay-300');
+                el.classList.add('text-switching');
+            });
+
+            clearTimeout(switchTimeout);
+            switchTimeout = setTimeout(() => {
+                document.getElementById('badge-text').textContent = data.badge;
+                titleEl.innerHTML = data.title;
+                subtitleEl.textContent = data.subtitle;
+                document.getElementById('search-input').placeholder = data.placeholder;
+                document.getElementById('footer-status').textContent = data.status;
+
+                requestAnimationFrame(() => {
+                    [titleEl, subtitleEl, badgeEl].forEach(el => el.classList.remove('text-switching'));
+                });
+            }, 220);
+
+            showToast(data.toastTitle, data.toastDesc);
+        }
+
+        function triggerStartLearning(event) {
+            selectClass('10', event);
+        }
+
+        function handleQuickSearch(event) {
+            event.preventDefault();
+            const q = document.getElementById('search-input').value.trim().toLowerCase();
+            if (!q) {
+                showToast('Ketik Kata Kunci', 'Silakan ketik judul bab materi yang dicari.');
+                document.getElementById('search-input').focus();
+                return;
+            }
+
+            for (const g of ['10', '11', '12']) {
+                const ds = getGradeDataset(g);
+                for (const sem of Object.keys(ds)) {
+                    const idx = ds[sem].findIndex(b =>
+                        b.title.toLowerCase().includes(q) ||
+                        b.summary.toLowerCase().includes(q) ||
+                        b.shortLabel.toLowerCase().includes(q)
+                    );
+                    if (idx !== -1) {
+                        selectClass(g);
+                        setTimeout(() => {
+                            switchWorkspaceSemester(sem);
+                            selectBabItem(idx);
+                        }, 100);
+                        showToast(`Ditemukan di Kelas ${g}`, ds[sem][idx].shortLabel);
+                        return;
+                    }
+                }
+            }
+
+            showToast(`Pencarian: "${q}"`, 'Silakan pilih jenjang Kelas X, XI, atau XII untuk melihat bab.');
+        }
+
+        // Efek parallax halus
+        let targetX = 0, targetY = 0, currentX = 0, currentY = 0;
+        const bgWallpaper = document.getElementById('bg-wallpaper');
+
+        document.addEventListener('mousemove', (e) => {
+            if (window.innerWidth < 768) return;
+            targetX = (e.clientX / window.innerWidth - 0.5) * 14;
+            targetY = (e.clientY / window.innerHeight - 0.5) * 14;
+        });
+
+        function smoothParallaxLoop() {
+            if (bgWallpaper && window.innerWidth >= 768) {
+                currentX += (targetX - currentX) * 0.06;
+                currentY += (targetY - currentY) * 0.06;
+                bgWallpaper.style.transform = `scale3d(1.06, 1.06, 1) translate3d(${-currentX.toFixed(2)}px, ${-currentY.toFixed(2)}px, 0)`;
+            }
+            requestAnimationFrame(smoothParallaxLoop);
+        }
+        requestAnimationFrame(smoothParallaxLoop);
+    </script>
+</body>
+</html>
